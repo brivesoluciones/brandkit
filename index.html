@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brivé Brand Kit 2027</title>
+<meta name="claude:search" content="Brand kit interactivo de Brivé y sus 12 marcas, de una sola vista con pestañas: inicio, arquitectura de marca, color por marca, logos, tipografía Figtree, studio de piezas, guías de uso y descargas. Estilo limpio tipo Apple con tarjetas bento, preloader con desenfoque y animaciones suaves. Funciona como manual de marca, brand guidelines o brand hub para equipos de marketing.">
+<link rel="icon" href="logos/isotipo.svg" type="image/svg+xml">
+<meta name="description" content="Brand kit de Brivé y sus 12 marcas: logos, color, tipografía, piezas y guías de uso.">
+<meta property="og:title" content="Brivé Brand Kit 2027">
+<meta property="og:description" content="Logos, color, tipografía, piezas y guías de uso de Brivé y sus 12 marcas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..900&display=swap">
+<style>
+/* VOICE a product page for a B2B brand: calm, exact, premium, Apple-like
+   IDEA the brand kit as a native app: one window, a segmented nav, bento cards that answer one question each
+   PICTURE the real marks and colours set large on white, live piezas on a design canvas
+   COLOUR #f5f5f7 ground, white cards, ink #1d1d1f, graphite #5b6670, verde #b0c640 as the only accent, each brand's hue where it is the subject
+   TYPE Figtree 700 tight for display, 500 and 400 for UI
+   LAYOUT header + one screen per tab on laptop (down to 1100×600); below 900px it stacks and scrolls */
+@font-face{font-family:"Figtree Local";src:url(fonts/Figtree-Variable.ttf) format("truetype");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--faint:#86868b;--line:rgba(0,0,0,.07);--fill:rgba(0,0,0,.045);--gris:#5b6670;--verde:#b0c640;--acc:#0033a1;--r:22px;--g:12px;--ease:cubic-bezier(.22,.8,.2,1);--spring:cubic-bezier(.34,1.4,.64,1);font-family:Figtree,"Figtree Local",-apple-system,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #0071e3;outline-offset:2px;border-radius:8px}
+h1,h2,h3,p{margin:0}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<style>
+#pre{position:fixed;inset:0;z-index:50;background:#fbfbfd;display:grid;place-items:center;transition:opacity .9s var(--ease),filter .9s var(--ease),visibility 0s .9s}
+#pre.out{opacity:0;filter:blur(18px);visibility:hidden}
+.pre-in{display:flex;flex-direction:column;align-items:center;gap:26px}
+.pre-leaf{width:74px;height:39px;background:var(--verde);-webkit-mask:url(logos/isotipo.svg) center/contain no-repeat;mask:url(logos/isotipo.svg) center/contain no-repeat;animation:bin 1.1s var(--ease) both}
+.pre-t{display:flex;gap:.28em;font-size:clamp(34px,6vw,72px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.pre-t span{display:inline-block;animation:bin 1s var(--ease) both}
+.pre-t span:nth-child(1){animation-delay:.15s}.pre-t span:nth-child(2){animation-delay:.27s;color:var(--faint)}.pre-t span:nth-child(3){animation-delay:.39s;color:var(--faint)}.pre-t span:nth-child(4){animation-delay:.51s;color:var(--verde)}
+.pre-bar{width:160px;height:2px;border-radius:2px;background:var(--fill);overflow:hidden;animation:bin .8s .6s var(--ease) both}
+.pre-bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s var(--ease)}
+#pre.out .pre-t span,#pre.out .pre-leaf{animation:bout .7s var(--ease) both}
+#pre.out .pre-t span:nth-child(2){animation-delay:.05s}#pre.out .pre-t span:nth-child(3){animation-delay:.1s}#pre.out .pre-t span:nth-child(4){animation-delay:.15s}
+@keyframes bin{from{opacity:0;filter:blur(14px);transform:translateY(10px) scale(.97)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes bout{to{opacity:0;filter:blur(14px);transform:translateY(-8px) scale(1.02)}}
+</style>
+<div id="pre" aria-hidden="true"><div class="pre-in"><div class="pre-leaf"></div><div class="pre-t"><span>Brivé</span><span>Brand</span><span>Kit</span><span>2027</span></div><div class="pre-bar"><i id="preBar"></i></div></div></div>
+
+<!-- SHELL -->
+<style>
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:12px clamp(14px,1.8vw,28px)}
+.brand{display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;justify-self:start}
+.brand img{height:26px}
+.brand span{font-size:13px;font-weight:500;color:var(--mute);padding-left:12px;border-left:1px solid var(--line);white-space:nowrap}
+.nav{position:relative;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(0,0,0,.055);overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav .ind{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);transition:left .5s var(--spring),width .5s var(--spring)}
+.nav button{position:relative;z-index:1;flex:none;border:0;background:none;padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:500;color:#424245;white-space:nowrap;transition:color .25s}
+.nav button[aria-selected=true]{color:var(--ink);font-weight:600}
+.acts{justify-self:end;display:flex;gap:8px;align-items:center}
+.ibtn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(0,0,0,.055);font-size:13px;font-weight:500;color:#424245;transition:background .2s,transform .2s var(--spring)}
+.ibtn:hover{background:rgba(0,0,0,.08)}
+.ibtn:active,.btn:active{transform:scale(.96)}
+.ibtn kbd{font:inherit;font-size:11px;color:var(--faint);background:#fff;border-radius:5px;padding:1px 5px;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;white-space:nowrap;transition:transform .2s var(--spring),background .2s,box-shadow .2s}
+.btn:hover{background:#000;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.btn.ghost:hover{box-shadow:0 0 0 1px rgba(0,0,0,.14),0 6px 16px rgba(0,0,0,.06)}
+.btn.lg{height:44px;padding:0 22px;font-size:15px}
+.leafi{width:16px;height:9px;background:var(--verde);-webkit-mask:url(logos/isotipo.svg) center/contain no-repeat;mask:url(logos/isotipo.svg) center/contain no-repeat;flex:none}
+.stage{min-height:0;position:relative;padding:0 clamp(14px,1.8vw,28px) clamp(14px,1.8vw,28px)}
+.view{display:none;height:100%;min-height:0}
+.view.on{display:grid}
+.view.leave{display:grid;animation:vout .22s var(--ease) both;position:absolute;inset:0 clamp(14px,1.8vw,28px) clamp(14px,1.8vw,28px);pointer-events:none}
+@keyframes vout{to{opacity:0;filter:blur(8px);transform:scale(.99)}}
+.grid{display:grid;gap:var(--g);height:100%;min-height:0}
+.card{position:relative;background:var(--card);border-radius:var(--r);padding:clamp(14px,1.5vw,22px);overflow:hidden;min-height:0;display:flex;flex-direction:column;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.03);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.card.hov:hover{transform:translateY(-2px);box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 18px 40px -18px rgba(0,0,0,.22)}
+.card.hov::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(176,198,64,.12),transparent 60%)}
+.card.hov:hover::before{opacity:1}
+.ready .view.on .card{animation:rise .75s var(--ease) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes rise{from{opacity:0;filter:blur(10px);transform:translateY(16px) scale(.985)}to{opacity:1;filter:blur(0);transform:none}}
+.eyebrow{font-size:13px;font-weight:500;color:var(--mute)}
+.ttl{font-size:clamp(20px,1.9vw,28px);font-weight:700;letter-spacing:-.03em;line-height:1.08}
+.muted{color:var(--mute)}
+.seg{position:relative;display:inline-flex;padding:3px;border-radius:999px;background:rgba(0,0,0,.055)}
+.seg button{position:relative;z-index:1;border:0;background:none;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:500;color:#424245;white-space:nowrap;min-height:30px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--fill);color:#424245;white-space:nowrap}
+.tag.ok{background:rgba(176,198,64,.22);color:#3d4a06}.tag.bad{background:rgba(215,50,40,.1);color:#a3241c}.tag.mid{background:rgba(0,0,0,.06)}
+.fit{position:relative;flex:1;min-height:0}
+.fit>.in{position:absolute;left:50%;top:50%;transform-origin:50% 50%}
+.swap{animation:swap .5s var(--ease) both}
+@keyframes swap{from{opacity:0;filter:blur(8px);transform:translateY(6px)}to{opacity:1;filter:blur(0);transform:none}}
+.toast{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,16px) scale(.96);display:flex;align-items:center;gap:10px;background:rgba(29,29,31,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;padding:10px 16px;border-radius:14px;font-size:13.5px;font-weight:500;opacity:0;transition:.35s var(--spring);pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast i{width:18px;height:18px;border-radius:50%;background:var(--verde);display:grid;place-items:center;font-style:normal;font-size:11px;color:#1d2205;font-weight:800}
+@media (max-width:1180px){.brand span{display:none}.ibtn .lbl{display:none}}
+@media (min-width:901px) and (max-height:600px){.stage{overflow:auto}.view.on{height:600px}}
+@media (max-width:900px){body{overflow:auto}.app{height:auto;min-height:100%}.top{grid-template-columns:1fr auto;row-gap:10px}.nav{grid-column:1/-1;grid-row:2;justify-self:stretch}.view.on,.grid{height:auto}.grid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-template-areas:none!important}.grid>*{grid-area:auto!important;grid-column:auto!important;grid-row:auto!important}.card{min-height:200px}.view.on{grid-template-columns:minmax(0,1fr)!important;gap:var(--g)}.plist{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:60px}.pk.all span{display:none}.canvas{min-height:440px}.frames{grid-auto-flow:row}.hero .meta{margin-top:28px}.ck,.mis{min-height:260px}.fgrid{overflow:visible}}
+</style>
+<div class="app" id="app">
+<header class="top">
+  <button class="brand" id="home" type="button" aria-label="Ir al inicio"><img src="logos/brive.svg" alt="Brivé"><span>Brand Kit 2027</span></button>
+  <nav class="nav" id="nav" role="tablist" aria-label="Secciones"><span class="ind" id="ind"></span></nav>
+  <div class="acts"><button class="ibtn" id="openK" type="button" aria-label="Buscar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Buscar</span><kbd>⌘K</kbd></button><button class="btn" id="kit" type="button"><span class="leafi"></span>Descargar kit</button></div>
+</header>
+<main class="stage" id="stage">
+
+<!-- INICIO -->
+<style>
+#g-inicio{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.hero{grid-column:1/8;grid-row:1/3;justify-content:space-between;padding:clamp(22px,3vw,44px)}
+.hero h1{font-size:clamp(44px,6.4vw,104px);font-weight:700;letter-spacing:-.055em;line-height:.92}
+.hero h1 em{font-style:normal;color:var(--faint)}
+.hero p{font-size:clamp(15px,1.25vw,19px);color:var(--mute);max-width:30em;margin-top:clamp(10px,1.4vh,18px);line-height:1.4}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:clamp(14px,2.4vh,28px)}
+.hero .big-leaf{position:absolute;right:-9%;bottom:-14%;width:62%;aspect-ratio:350/184;background:linear-gradient(135deg,#c9da6b,var(--verde));-webkit-mask:url(logos/isotipo.svg) center/contain no-repeat;mask:url(logos/isotipo.svg) center/contain no-repeat;animation:float 9s ease-in-out infinite;opacity:.95}
+@keyframes float{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.hero .meta{display:flex;gap:clamp(18px,2.4vw,36px);position:relative}
+.hero .meta b{display:block;font-size:clamp(24px,2.4vw,36px);letter-spacing:-.04em;font-weight:700;line-height:1}
+.hero .meta span{font-size:13px;color:var(--mute)}
+.qc{cursor:pointer;border:0;text-align:left;justify-content:space-between;gap:10px}
+.qc .go{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;background:var(--fill);display:grid;place-items:center;transition:transform .4s var(--spring),background .3s}
+.qc:hover .go{transform:rotate(-45deg);background:var(--ink);color:#fff}
+.q1{grid-column:8/13;grid-row:1}.q2{grid-column:8/10;grid-row:2}.q3{grid-column:10/13;grid-row:2}
+.marq{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);flex:1;display:flex;align-items:center}
+.marq .row{flex:none;display:flex;gap:44px;align-items:center;width:max-content;animation:mq 38s linear infinite}
+.marq:hover .row{animation-play-state:paused}
+.marq img{flex:none;height:clamp(24px,4.4vh,42px);width:auto}
+@keyframes mq{to{transform:translateX(-50%)}}
+.fan{flex:1;position:relative;min-height:60px}
+.fan i{position:absolute;bottom:0;left:50%;width:44%;height:86%;border-radius:14px;transform-origin:50% 110%;transition:transform .6s var(--spring);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.q2:hover .fan i{transform:translateX(-50%) rotate(var(--rh))!important}
+.aa{font-size:clamp(56px,8vh,96px);font-weight:700;letter-spacing:-.05em;line-height:.85;align-self:flex-start;margin-top:auto;transition:font-weight .5s}
+.q3:hover .aa{font-weight:300}
+</style>
+<section class="view" id="v-inicio" data-t="Inicio">
+  <div class="grid" id="g-inicio">
+    <div class="card hero"><div class="big-leaf"></div>
+      <div style="position:relative"><div class="eyebrow">Brand Kit 2027</div><h1 style="margin-top:12px">Una marca.<br><em>Doce soluciones.</em></h1><p>Logos, color, tipografía y piezas de Brivé y todas sus marcas, listos para usar y descargar.</p><div class="cta"><button class="btn lg" type="button" data-go="color">Explorar color</button><button class="btn lg ghost" type="button" data-go="studio">Abrir Studio</button></div></div>
+      <div class="meta"><div><b>12</b><span>marcas</span></div><div><b>10</b><span>colores</span></div><div><b>1</b><span>tipografía</span></div></div>
+    </div>
+    <button class="card hov qc q1" type="button" data-go="logos"><span class="go" aria-hidden="true">→</span><div><div class="eyebrow">Logos</div><div class="ttl" style="margin-top:4px">Todas las marcas, en vector</div></div><div class="marq"><div class="row" id="marq"></div></div></button>
+    <button class="card hov qc q2" type="button" data-go="color"><span class="go" aria-hidden="true">→</span><div><div class="eyebrow">Color</div><div class="ttl" style="margin-top:4px">Paleta por marca</div></div><div class="fan" id="fan"></div></button>
+    <button class="card hov qc q3" type="button" data-go="tipografia"><span class="go" aria-hidden="true">→</span><div><div class="eyebrow">Tipografía</div><div class="ttl" style="margin-top:4px">Figtree</div></div><div class="aa">Aa</div></button>
+  </div>
+</section>
+
+<!-- MARCA -->
+<style>
+#g-marca{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto}
+.mm{grid-column:1/6;grid-row:1/3;padding:0}
+.mm .stagebox{flex:1;display:grid;place-items:center;transition:background .6s var(--ease);position:relative}
+.mm .stagebox img{width:46%;transition:opacity .4s,filter .4s}
+.mm .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.arch{grid-column:6/13;grid-row:1/3;gap:2px}
+.arow{display:grid;grid-template-columns:minmax(120px,.8fr) minmax(0,3fr);align-items:center;gap:14px;padding:clamp(4px,.8vh,10px) 0;border-top:1px solid var(--line);flex:1}
+.arow:first-of-type{border-top:0}
+.arow .an b{display:block;font-size:14px;font-weight:600}
+.arow .an span{font-size:12.5px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.lchip{border:0;background:var(--bg);border-radius:14px;height:clamp(38px,6vh,52px);padding:0 14px;display:flex;align-items:center;justify-content:center;transition:transform .35s var(--spring),background .3s,box-shadow .3s}
+.lchip img{flex:none;height:clamp(15px,2.5vh,21px);width:auto;max-width:140px}
+.lchip.t img{height:clamp(24px,3.9vh,34px)}
+.lchip.t2 img{height:clamp(30px,4.8vh,42px)}
+.lchip:hover{transform:translateY(-2px);background:#fff;box-shadow:0 0 0 1px var(--line),0 10px 24px -12px rgba(0,0,0,.25)}
+</style>
+<section class="view" id="v-marca" data-t="Marca">
+  <div class="grid" id="g-marca">
+    <div class="card mm"><div class="stagebox" id="mmBox"><img id="mmImg" src="logos/brive.svg" alt="Brivé"></div>
+      <div class="bar"><div><div class="ttl" style="font-size:18px" id="mmT">Logo principal</div><div class="eyebrow" id="mmD">Gris 431 C con la hoja en verde 2290 C. Sobre fondos claros.</div></div><div class="seg" id="mmSeg"><button type="button" aria-pressed="true" data-m="0">Positivo</button><button type="button" aria-pressed="false" data-m="1">Negativo</button><button type="button" aria-pressed="false" data-m="2">Respaldo</button><button type="button" aria-pressed="false" data-m="3">Isotipo</button></div></div>
+    </div>
+    <div class="card arch"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:12px"><div class="ttl">Arquitectura de marca</div><span class="eyebrow">Toca una marca para ver su color</span></div><div id="arch" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>
+  </div>
+</section>
+
+<!-- COLOR -->
+<style>
+#v-color{grid-template-columns:minmax(260px,.36fr) minmax(0,1fr);gap:var(--g)}
+.picker{gap:10px}
+.plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px;flex:1;min-height:0}
+.pk{position:relative;border:0;background:var(--bg);border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:6px 12px;transition:background .3s,box-shadow .3s,transform .35s var(--spring)}
+.pk img{flex:none;height:clamp(16px,2.6vh,24px);max-width:86%;width:auto;object-fit:contain}
+.pk.t img{height:clamp(26px,4.4vh,40px)}
+.pk.all{font-size:13px;font-weight:600;color:#424245;gap:5px;white-space:nowrap}
+.pk.all i{flex:none;width:9px;height:9px;border-radius:50%}
+.pk:hover{background:#ececef}
+.pk[aria-pressed=true]{background:#fff;box-shadow:0 0 0 1.5px var(--ink),0 8px 20px -10px rgba(0,0,0,.3)}
+#pal{min-height:0}
+#pal .grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+.sw{border:0;text-align:left;justify-content:space-between;cursor:default}
+.sw .nm{font-size:clamp(18px,1.6vw,26px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.sw .sub{font-size:13px;opacity:.8;margin-top:3px}
+.cps{display:flex;gap:6px;flex-wrap:wrap}
+.cps button{border:0;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;background:rgba(255,255,255,.18);color:inherit;transition:background .2s,transform .2s var(--spring);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cps button:hover{background:rgba(255,255,255,.3)}
+.sw.lt .cps button{background:rgba(0,0,0,.07)}.sw.lt .cps button:hover{background:rgba(0,0,0,.12)}
+.sw.white{box-shadow:0 0 0 1px var(--line) inset}
+.combos{gap:6px}
+.combo{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:12px;padding:8px 12px;font-weight:600;font-size:15px;flex:1;min-height:0}
+.code{font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg);border-radius:12px;padding:10px 12px;flex:1;overflow:auto;white-space:pre;color:#424245}
+</style>
+<section class="view" id="v-color" data-t="Color">
+  <div class="card picker"><div><div class="ttl">Elige una marca</div><div class="eyebrow" style="margin-top:2px">La paleta se arma sola.</div></div><div class="plist" id="plist"></div></div>
+  <div id="pal"></div>
+</section>
+
+<!-- LOGOS -->
+<style>
+#v-logos{grid-template-rows:auto minmax(0,1fr);gap:var(--g)}
+.lbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bgsel{display:flex;gap:6px;align-items:center}
+.bgsel button{width:26px;height:26px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .3s var(--spring)}
+.bgsel button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+#lgrid{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+.lc{border:0;padding:0;cursor:pointer;text-align:left}
+.lc .pv{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;transition:background .5s var(--ease);padding:10px 12%}
+.lc .pv img{flex:none;height:clamp(22px,5.4vh,46px);width:auto;max-width:100%;object-fit:contain;transition:transform .5s var(--ease)}
+.lc.t .pv img{height:clamp(36px,9vh,76px)}
+.lc:hover .pv img{transform:scale(1.06)}
+.lc .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;font-size:13px;font-weight:600;border-top:1px solid var(--line)}
+.lc .ft span:last-child{font-weight:500;color:var(--faint);font-size:12px}
+.lc.out{display:none}
+.nowhite{position:absolute;top:10px;left:10px;font-size:11px}
+</style>
+<section class="view" id="v-logos" data-t="Logos">
+  <div class="lbar"><div class="seg" id="lfil"><button type="button" aria-pressed="true" data-f="all">Todos</button><button type="button" aria-pressed="false" data-f="Marca">Marca</button><button type="button" aria-pressed="false" data-f="Soluciones">Soluciones</button><button type="button" aria-pressed="false" data-f="Comunidad">Comunidad</button></div><div class="bgsel" id="lbg" aria-label="Fondo de vista previa"><span class="eyebrow" style="margin-right:4px">Fondo</span><button type="button" aria-pressed="true" data-b="#ffffff" style="background:#fff" title="Blanco"></button><button type="button" aria-pressed="false" data-b="#f5f5f7" style="background:#f5f5f7" title="Gris claro"></button><button type="button" aria-pressed="false" data-b="#5b6670" style="background:#5b6670" title="Gris 431 C"></button><button type="button" aria-pressed="false" data-b="brand" style="background:conic-gradient(#0033a1,#3a8dde,#60269e,#b14fc5,#4abdc9,#a6d920,#0033a1)" title="Color de cada marca"></button></div></div>
+  <div class="grid" id="lgrid"></div>
+</section>
+
+<!-- TIPOGRAFIA -->
+<style>
+#g-tipo{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+.tester{grid-column:1/9;grid-row:1/4;gap:12px}
+.tester .tbar{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.tester .ed{flex:1;min-height:0;outline:none;overflow:hidden;font-weight:700;letter-spacing:-.04em;line-height:1;display:flex;align-items:center;word-break:break-word;transition:font-size .35s var(--ease)}
+.sl{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.sl input{-webkit-appearance:none;appearance:none;width:130px;height:4px;border-radius:4px;background:rgba(0,0,0,.1);outline:none}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:grab}
+.sl input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.sl b{color:var(--ink);font-weight:600;min-width:72px;font-variant-numeric:tabular-nums}
+.glyph{grid-column:9/13;grid-row:1/3;background:var(--gris);color:#fff;justify-content:space-between}
+.glyph .gl{font-size:clamp(18px,1.6vw,24px);line-height:1.45;letter-spacing:.01em;font-weight:500}
+.glyph .gm{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13.5px}
+.glyph .gm s{color:rgba(255,255,255,.6)}
+.tdl{grid-column:9/13;grid-row:3;justify-content:space-between;gap:10px}
+</style>
+<section class="view" id="v-tipografia" data-t="Tipografía">
+  <div class="grid" id="g-tipo">
+    <div class="card tester"><div class="tbar"><div class="seg" id="tpre"></div><label class="sl">Tamaño <input type="range" id="tSize" min="20" max="160" value="96"><b id="tSizeV">96 px</b></label><label class="sl">Peso <input type="range" id="tW" min="300" max="900" step="100" value="700"><b id="tWV">700 Bold</b></label></div><div class="ed" id="ed" contenteditable="true" spellcheck="false" aria-label="Texto de prueba, editable">Contrata al mejor talento en el menor tiempo.</div><div class="eyebrow">Escribe arriba para probar la fuente. Usa Black, Medium y Regular en piezas.</div></div>
+    <div class="card glyph"><div><div class="eyebrow" style="color:rgba(255,255,255,.75)">Figtree · reemplaza a Circular Std</div><div class="gl" style="margin-top:10px">Aa Bb Cc Dd Ee Éé Ff Gg Hh Ii Jj Kk Ll Mm Nn Ññ Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz 0123456789 ¿? ¡! @ & % €</div></div><div class="gm"><s>Circular Std Black</s><b>Figtree Black 900</b><s>Circular Std Medium</s><b>Figtree Medium 500</b><s>Circular Std Book</s><b>Figtree Regular 400</b></div></div>
+    <div class="card tdl"><div><div class="ttl" style="font-size:20px">Instala Figtree</div><div class="eyebrow" style="margin-top:3px">Todos los pesos en un archivo. Licencia libre para impreso, web y uso comercial.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-dl="fonts/Figtree-Variable.ttf">Descargar .ttf</button><button class="btn ghost" type="button" data-dl="fonts/OFL.txt">Licencia</button></div></div>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<style>
+#v-studio{grid-template-columns:300px minmax(0,1fr);gap:var(--g)}
+.panel{gap:12px;overflow:auto}
+.fld label{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:5px}
+.fld input,.fld select{width:100%;height:38px;border:0;border-radius:10px;padding:0 12px;font-size:15px;background:var(--bg);box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .2s,background .2s}
+.fld input:focus,.fld select:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:500}
+.switch input{appearance:none;-webkit-appearance:none;width:40px;height:24px;border-radius:999px;background:rgba(0,0,0,.14);position:relative;transition:background .3s;cursor:pointer;flex:none}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .35s var(--spring)}
+.switch input:checked{background:#34c759}.switch input:checked::after{transform:translateX(16px)}
+.revl{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px;line-height:1.35}
+.revl li{display:flex;gap:8px;align-items:flex-start}
+.revl .d{flex:none;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;margin-top:1px}
+.revl .ok .d{background:rgba(52,199,89,.18);color:#1d7a35}.revl .warn .d{background:rgba(255,149,0,.2);color:#9a5800}
+.canvas{padding:0;background-color:#fafafa;background-image:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1px);background-size:18px 18px}
+.frames{flex:1;display:grid;gap:28px;padding:clamp(18px,3vw,44px);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);min-height:0}
+.frames.v{grid-auto-flow:row}
+.frm{display:flex;flex-direction:column;gap:8px;min-height:0}
+.frm .nm{font-size:12px;font-weight:600;color:var(--mute);display:flex;gap:8px;align-items:center}
+.frm .fit>.in{box-shadow:0 30px 60px -30px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.04)}
+.cvbar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 0;gap:10px;flex-wrap:wrap}
+</style>
+<section class="view" id="v-studio" data-t="Studio">
+  <div class="card panel">
+    <div><div class="ttl">Studio</div><div class="eyebrow" style="margin-top:2px">Arma una pieza y revisa que cumpla la marca.</div></div>
+    <div class="fld"><label for="sSol">Marca</label><select id="sSol"></select></div>
+    <div class="fld"><label for="sH">Titular</label><input id="sH" maxlength="70"></div>
+    <div class="fld"><label for="sS">Subtítulo</label><input id="sS" maxlength="90"></div>
+    <label class="switch">Comparar con uso incorrecto<input type="checkbox" id="sCmp"></label>
+    <div style="border-top:1px solid var(--line);padding-top:12px"><div class="eyebrow" style="margin-bottom:8px">Revisión automática</div><ul class="revl" id="sRev"></ul></div>
+    <button class="btn ghost" type="button" id="sReset" style="margin-top:auto">Restablecer mensaje</button>
+  </div>
+  <div class="card canvas"><div class="cvbar"><div class="seg" id="sFmt"><button type="button" aria-pressed="true" data-f="banner">Banner 2:1</button><button type="button" aria-pressed="false" data-f="post">Post 1:1</button><button type="button" aria-pressed="false" data-f="story">Historia 9:16</button></div><span class="tag" id="sSize">1200 × 600 px</span></div><div class="frames" id="frames"></div></div>
+</section>
+
+<!-- GUIAS -->
+<style>
+#v-guias{grid-template-rows:auto minmax(0,1fr);gap:var(--g)}
+.gbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:0;background:#fff;border-radius:999px;height:32px;padding:0 12px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:7px;box-shadow:0 0 0 1px var(--line);transition:transform .3s var(--spring),box-shadow .2s}
+.pill i{width:9px;height:9px;border-radius:50%}
+.pill[aria-pressed=true]{box-shadow:0 0 0 1.5px var(--ink);font-weight:600}
+#gp{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto}
+.vd{display:flex;align-items:flex-start;gap:12px;padding:2px 6px}
+.vd .ic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px}
+.vd.ok .ic{background:#34c759;color:#fff}.vd.no .ic{background:#ff3b30;color:#fff}
+.vd b{display:block;font-size:15px}.vd span{font-size:13.5px;color:var(--mute)}
+#gl{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.mis .art{flex:1;border-radius:14px;background:var(--bg);display:grid;place-items:center;position:relative;overflow:hidden}
+.mis .art img{height:30%;width:auto}
+.mis .art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(255,59,48,.75) calc(50% - 1px),rgba(255,59,48,.75) calc(50% + 1px),transparent calc(50% + 1px))}
+.mis .cap{display:flex;gap:10px;align-items:flex-start;margin-top:12px}
+.mis .cap .ic{flex:none;width:22px;height:22px;border-radius:50%;background:#ff3b30;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800}
+.mis .cap b{display:block;font-size:14.5px}.mis .cap span{font-size:13px;color:var(--mute)}
+#gw{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.rule{justify-content:space-between;gap:10px}
+.rule .ttl{font-size:clamp(18px,1.6vw,24px)}
+.ex{font-size:14px;border-radius:12px;padding:9px 12px;background:var(--bg)}
+.ex.no{color:var(--faint);text-decoration:line-through;text-decoration-color:rgba(255,59,48,.7)}
+.ck{grid-column:9/13;grid-row:1/3;gap:10px}
+.ck textarea{flex:1;min-height:70px;border:0;border-radius:12px;padding:12px;font-size:16px;resize:none;background:var(--bg);line-height:1.4}
+.ck textarea:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.fix{font-size:13.5px;background:rgba(176,198,64,.16);border-radius:12px;padding:10px 12px}
+</style>
+<section class="view" id="v-guias" data-t="Guías">
+  <div class="gbar"><div class="seg" id="gseg"><button type="button" aria-pressed="true" data-g="p">Piezas</button><button type="button" aria-pressed="false" data-g="l">Logo</button><button type="button" aria-pressed="false" data-g="w">Escritura</button></div><div class="pills" id="gpills"></div></div>
+  <div class="grid" id="gp">
+    <div class="card"><div class="fit" data-w="1200" data-h="600" id="gDo"></div></div>
+    <div class="card"><div class="fit" data-w="1200" data-h="600" id="gDont"></div></div>
+    <div class="vd ok"><span class="ic">✓</span><div><b>Fondo blanco, titular en color</b><span>Marco gris, titular en el color de la marca, subtítulo en gris, altas y bajas.</span></div></div>
+    <div class="vd no"><span class="ic">✕</span><div><b>Fondo lleno y todo en ALTAS</b><span>Logos en blanco sobre el color y texto en mayúsculas: se pierde el contraste y suena agresivo.</span></div></div>
+  </div>
+  <div class="grid" id="gl" hidden></div>
+  <div class="grid" id="gw" hidden>
+    <div class="card rule" style="grid-column:1/5;grid-row:1"><div><div class="eyebrow">Altas y bajas</div><div class="ttl" style="margin-top:4px">Nunca en ALTAS: denota agresividad.</div></div><div style="display:grid;gap:6px"><div class="ex">Brivé impulsa el talento, optimiza procesos, reduce rotación y garantiza resultados.</div><div class="ex no">BRIVÉ IMPULSA EL TALENTO OPTIMIZA PROCESOS</div></div></div>
+    <div class="card rule" style="grid-column:5/9;grid-row:1"><div><div class="eyebrow">Nombre de marca</div><div class="ttl" style="margin-top:4px">Brivé, siempre con acento.</div></div><div style="display:grid;gap:6px"><div class="ex">Brivé · Brivé conmigo · redBrivé · Brivéstars</div><div class="ex no">Brive · BRIVÉ · brivé</div></div></div>
+    <div class="card rule" style="grid-column:1/5;grid-row:2"><div><div class="eyebrow">Soluciones</div><div class="ttl" style="margin-top:4px">Como en su logo: minúsculas y con é.</div></div><div class="ex">évaluatest ia · étegrity · éva · ésic · éntorno+ · exprésate24h · évou</div></div>
+    <div class="card rule" style="grid-column:5/9;grid-row:2"><div><div class="eyebrow">Contraste y ortografía</div><div class="ttl" style="margin-top:4px">Busca contraste. Revisa cada acento.</div></div><div class="ex">Texto de lectura en gris 431 C sobre blanco. Revisa acentos y los signos ¡ ¿ antes de publicar.</div></div>
+    <div class="card ck"><div><div class="ttl" style="font-size:20px">Revisor de copy</div><div class="eyebrow">Pega tu texto.</div></div><textarea id="copy" aria-label="Texto a revisar">CONTRATA AL MEJOR TALENTO EN EL MENOR TIEMPO CON BRIVE!!</textarea><ul class="revl" id="copyRev"></ul><div class="fix" id="copyFix"></div></div>
+  </div>
+</section>
+
+<!-- DESCARGAS -->
+<style>
+#g-dl{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}
+.kitc{grid-column:1/5;background:var(--ink);color:#fff;justify-content:space-between;overflow:hidden}
+.kitc .big-leaf{position:absolute;right:-34%;bottom:4%;width:105%;aspect-ratio:350/184;background:var(--verde);opacity:.9;-webkit-mask:url(logos/isotipo.svg) center/contain no-repeat;mask:url(logos/isotipo.svg) center/contain no-repeat;animation:float 10s ease-in-out infinite}
+.kitc h2{font-size:clamp(30px,3.2vw,48px);font-weight:700;letter-spacing:-.045em;line-height:.98;position:relative}
+.kitc ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:14px;color:rgba(255,255,255,.8);position:relative}
+.kitc li::before{content:"✓";color:var(--verde);font-weight:800;margin-right:8px}
+.kitc .btn{background:#fff;color:var(--ink);position:relative}
+.files{grid-column:5/13;gap:10px}
+.fgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-auto-rows:minmax(42px,1fr);gap:6px;overflow:auto;align-content:start}
+.fi{display:flex;align-items:center;gap:10px;border-radius:12px;padding:6px 8px;background:var(--bg)}
+.fi .th{width:64px;height:32px;flex:none;display:grid;place-items:center;border-radius:8px;background:#fff}
+.fi .th img{max-height:20px;max-width:52px;width:auto}
+.fi .n{flex:1;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi .n span{display:block;font-weight:400;color:var(--faint);font-size:12px}
+.fi .bs{display:flex;gap:4px}
+.mini{border:0;background:#fff;border-radius:8px;height:28px;padding:0 8px;font-size:11.5px;font-weight:600;box-shadow:0 0 0 .5px rgba(0,0,0,.08);transition:transform .2s var(--spring),background .2s}
+.mini:hover{background:var(--ink);color:#fff}
+.search{height:36px;border:0;border-radius:10px;background:var(--bg);padding:0 12px;font-size:15px;width:220px}
+.search:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+</style>
+<section class="view" id="v-descargas" data-t="Descargas">
+  <div class="grid" id="g-dl">
+    <div class="card kitc"><div class="big-leaf"></div><div style="position:relative"><div class="eyebrow" style="color:rgba(255,255,255,.65)">Todo en un .zip</div><h2 style="margin-top:8px">Brivé<br>Brand Kit 2027</h2><ul><li>Logos en SVG y PNG</li><li>Versiones en blanco</li><li>Tipografía Figtree</li><li>Colores en HEX, RGB, CMYK y Pantone</li></ul></div><button class="btn lg" type="button" id="kit2"><span class="leafi"></span>Descargar kit</button></div>
+    <div class="card files"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="ttl">Archivos</div><input class="search" id="fq" type="search" placeholder="Buscar archivo" aria-label="Buscar archivo"></div><div class="fgrid" id="fgrid"></div></div>
+  </div>
+</section>
+</main>
+</div>
+
+<!-- SHEET + COMMAND -->
+<style>
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .35s}
+.sheet{position:fixed;z-index:41;top:10px;right:10px;bottom:10px;width:min(440px,calc(100% - 20px));background:#fff;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden;transform:translateX(110%);transition:transform .55s var(--spring)}
+.sheet.on{transform:none}
+.sheet .pv{height:42%;display:grid;place-items:center;padding:12%;transition:background .4s}
+.sheet .pv img{max-height:100%;width:auto}
+.sheet .bd{padding:20px 22px;display:flex;flex-direction:column;gap:14px;overflow:auto;flex:1}
+.sheet .x{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.06);font-size:16px}
+.row2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.cmd{position:fixed;z-index:42;left:50%;top:14vh;width:min(560px,calc(100% - 24px));transform:translateX(-50%) scale(.97);opacity:0;visibility:hidden;background:rgba(255,255,255,.92);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-radius:18px;box-shadow:0 0 0 .5px rgba(0,0,0,.1),0 30px 80px rgba(0,0,0,.25);overflow:hidden;transition:transform .35s var(--spring),opacity .25s,visibility 0s .3s}
+.cmd.on{opacity:1;visibility:visible;transform:translateX(-50%) scale(1);transition:transform .35s var(--spring),opacity .25s}
+.cmd input{width:100%;border:0;background:none;padding:16px 18px;font-size:17px;border-bottom:1px solid var(--line);outline:none}
+.cmd ul{list-style:none;margin:0;padding:6px;max-height:min(360px,50vh);overflow:auto}
+.cmd li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;font-size:14.5px;cursor:pointer}
+.cmd li span{font-size:12px;color:var(--faint)}
+.cmd li[aria-selected=true]{background:var(--ink);color:#fff}.cmd li[aria-selected=true] span{color:rgba(255,255,255,.6)}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Detalle del logo"><button class="x" id="sheetX" type="button" aria-label="Cerrar">✕</button><div class="pv" id="shPv"></div><div class="bd" id="shBd"></div></aside>
+<div class="cmd" id="cmd" role="dialog" aria-modal="true" aria-label="Buscar"><input id="cq" placeholder="Busca una marca, color o sección…" autocomplete="off" aria-label="Buscar"><ul id="cl" role="listbox"></ul></div>
+<div class="toast" id="toast" role="status"><i>✓</i><span id="toastT"></span></div>
+
+<style>
+.pc{position:relative;display:flex;flex-direction:column;font-family:Figtree,"Figtree Local",Arial,sans-serif;background:#fff;border:6px solid #5b6670}
+.pc .lg{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.pc .lg img{width:auto;object-fit:contain}
+.pc h3{font-weight:500;letter-spacing:-.01em;line-height:1.12;margin:0}
+.pc p{font-weight:500;color:#5b6670;line-height:1.3;margin-top:.35em}
+.pc.dont{border-color:transparent}
+.pc.dont img{filter:brightness(0) invert(1)}
+.pc.dont h3,.pc.dont p{color:#fff;text-transform:uppercase;font-weight:900}
+</style>
+<script>
+{
+const G='#5b6670',V='#b0c640';
+const C={gris:{n:'Gris 431 C',c:G,p:'PANTONE 431 C',k:'C64 M47 Y40 K28',u:'Logo Brivé y texto de lectura'},verde:{n:'Verde 2290 C',c:V,p:'PANTONE 2290 C',k:'C42 M1 Y100 K0',u:'Acento de todas las marcas'},negro:{n:'Negro',c:'#000000',p:'CMYK negro',k:'C0 M0 Y0 K100',u:'Texto sobre verde'},blanco:{n:'Blanco',c:'#ffffff',p:'Blanco',k:'C0 M0 Y0 K0',u:'Fondo de las piezas'}};
+const B=[
+ {id:'brive',n:'Brivé',a:'Marca madre',l:'',g:'Marca',c:G,cn:'Gris 431 C',p:'PANTONE 431 C',k:'C64 M47 Y40 K28',logo:'brive.svg',w:'brive-blanco.svg',h:'Brivé impulsa el talento',s:'optimiza procesos y garantiza resultados.'},
+ {id:'evaluatest',n:'évaluatest ia',a:'Asesoría en Talento',l:'Atracción y Selección',g:'Soluciones',c:'#0033a1',cn:'Azul 286 C',p:'PANTONE 286 C',k:'C100 M79 Y16 K3',logo:'evaluatest-ia.svg',w:'evaluatest-ia-blanco.svg',h:'Contrata al mejor talento',s:'en el menor tiempo.'},
+ {id:'operativos',n:'évaluatest ia operativos',a:'Asesoría en Talento',l:'Atracción y Selección',g:'Soluciones',c:'#0033a1',cn:'Azul 286 C',p:'PANTONE 286 C',k:'C100 M79 Y16 K3',logo:'evaluatest-ia-operativos.svg',w:'evaluatest-ia-operativos-blanco.svg',t:1,h:'Contrata al mejor talento operativo',s:'en el menor tiempo.'},
+ {id:'etegrity',n:'étegrity',a:'Asesoría en Talento',l:'Atracción y Selección',g:'Soluciones',c:'#3a8dde',cn:'Azul 279 C',p:'PANTONE 279 C',k:'C73 M37 Y0 K0',logo:'etegrity.svg',h:'Reduce riesgos antes de contratar',s:'realiza un diagnóstico de integridad'},
+ {id:'eva',n:'éva',a:'Asesoría en Talento',l:'Atracción y Selección',g:'Soluciones',c:'#3a8dde',cn:'Azul 279 C',p:'PANTONE 279 C',k:'C73 M37 Y0 K0',logo:'eva.svg',h:'Escribe aquí tu titular',s:'y un subtítulo que lo complete.'},
+ {id:'esic',n:'ésic',a:'Asesoría en Talento',l:'Atracción y Selección',g:'Soluciones',c:'#3a8dde',cn:'Azul 279 C',p:'PANTONE 279 C',k:'C73 M37 Y0 K0',logo:'esic.svg',h:'Escribe aquí tu titular',s:'y un subtítulo que lo complete.'},
+ {id:'entorno',n:'éntorno+',a:'Asesoría en Talento',l:'Clima y bienestar',g:'Soluciones',c:'#60269e',cn:'Morado 267 C',p:'PANTONE 267 C',k:'C80 M91 Y0 K0',logo:'entorno.svg',w:'entorno-blanco.svg',h:'Crea un mejor ambiente',s:'para que tu organización brille.'},
+ {id:'expresate',n:'exprésate24h',a:'Asesoría en Talento',l:'Clima y bienestar',g:'Soluciones',c:'#b14fc5',cn:'Magenta 2582 C',p:'PANTONE 2582 C',k:'C51 M75 Y0 K0',logo:'expresate24h.svg',h:'Brinda un canal de comunicación',s:'sencillo, confidencial y seguro'},
+ {id:'evou',n:'évou',a:'Liderazgo y Desarrollo',l:'',g:'Soluciones',c:'#4abdc9',cn:'Turquesa 310 C',p:'PANTONE 310 C',k:'C77 M0 Y26 K0',logo:'evou.svg',w:'evou-blanco.svg',h:'Potencia tu estrategia',s:'para el desarrollo de talento.'},
+ {id:'conmigo',n:'Brivé conmigo',a:'Comunidad',l:'WOW Community',g:'Comunidad',c:'#a6d920',cn:'Verde 375 C',p:'PANTONE 375 C',k:'C49 M0 Y100 K0',logo:'brive-conmigo.svg',w:'brive-conmigo-blanco.svg',pair:'gris',h:'Creemos en el Networking',s:'para transformar como trabajamos'},
+ {id:'red',n:'redBrivé',a:'Comunidad',l:'Referrals Program',g:'Comunidad',c:G,cn:'Gris 431 C',p:'PANTONE 431 C',k:'C64 M47 Y40 K28',logo:'red-brive.png',t:1,h:'Recomienda talento',s:'y crece con la comunidad.'},
+ {id:'stars',n:'Brivéstars',a:'Comunidad',l:'Community Ranking',g:'Comunidad',c:G,cn:'Gris 431 C',p:'PANTONE 431 C',k:'C64 M47 Y40 K28',logo:'brive-stars.png',t:1,h:'Reconoce a quienes brillan',s:'en la comunidad Brivé.'},
+ {id:'toptalents',n:'Top Talents',a:'Contenido',l:'Un podcast de Brivé',g:'Comunidad',c:G,cn:'Gris 431 C',p:'PANTONE 431 C',k:'C64 M47 Y40 K28',logo:'top-talents.svg',t:2,h:'Nuevo episodio',s:'conversaciones sobre talento.'}
+];
+const EXTRA=[{id:'isotipo',n:'Isotipo',a:'Marca madre',l:'La hoja de la é',g:'Marca',c:V,logo:'isotipo.svg'},{id:'respaldo',n:'Una solución Brivé',a:'Marca madre',l:'Firma de respaldo',g:'Marca',c:G,logo:'una-solucion-brive.png',w:'una-solucion-brive-blanco.png',t:1}];
+const ALL=[B[0],...EXTRA,...B.slice(1)];
+const FULL=[C.gris,C.verde,{n:'Azul 286 C',c:'#0033a1',p:'PANTONE 286 C',k:'C100 M79 Y16 K3',u:'évaluatest ia'},{n:'Azul 279 C',c:'#3a8dde',p:'PANTONE 279 C',k:'C73 M37 Y0 K0',u:'étegrity · éva · ésic'},{n:'Morado 267 C',c:'#60269e',p:'PANTONE 267 C',k:'C80 M91 Y0 K0',u:'éntorno+'},{n:'Magenta 2582 C',c:'#b14fc5',p:'PANTONE 2582 C',k:'C51 M75 Y0 K0',u:'exprésate24h'},{n:'Turquesa 310 C',c:'#4abdc9',p:'PANTONE 310 C',k:'C77 M0 Y26 K0',u:'évou'},{n:'Verde 375 C',c:'#a6d920',p:'PANTONE 375 C',k:'C49 M0 Y100 K0',u:'Brivé conmigo'},C.negro,C.blanco];
+const VIEWS=[['inicio','Inicio'],['marca','Marca'],['color','Color'],['logos','Logos'],['tipografia','Tipografía'],['studio','Studio'],['guias','Guías'],['descargas','Descargas']];
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lum=h=>{const c=[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(', ');
+const dark=h=>ratio(h,'#ffffff')>=ratio(h,'#000000');
+const L=f=>'logos/'+f;
+let tt;const toast=t=>{$('toastT').textContent=t;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1900)};
+const copy=(t,label)=>{const ok=()=>toast((label||t)+' copiado');try{navigator.clipboard.writeText(t).then(ok,()=>toast('Copia manual: '+t))}catch(e){toast('Copia manual: '+t)}};
+const st={view:'inicio',sol:B[1],msg:{},fmt:'banner',cmp:false,pal:'all',mm:0,lf:'all',lbg:'#ffffff',g:'p',gsol:B[1]};
+const msg=b=>st.msg[b.id]||{h:b.h,s:b.s};
+
+/* nav */
+$('nav').insertAdjacentHTML('beforeend',VIEWS.map(([id,n])=>`<button type="button" role="tab" data-v="${id}" aria-selected="false">${n}</button>`).join(''));
+function moveInd(){const b=$('nav').querySelector('[aria-selected=true]');if(!b)return;$('ind').style.left=b.offsetLeft+'px';$('ind').style.width=b.offsetWidth+'px'}
+function show(id,first){
+  if(!VIEWS.some(v=>v[0]===id))id='inicio';
+  const prev=document.querySelector('.view.on'),next=$('v-'+id);
+  if(prev===next){return}
+  if(prev&&!first){prev.classList.remove('on');prev.classList.add('leave');setTimeout(()=>prev.classList.remove('leave'),230)}
+  next.querySelectorAll('.card').forEach((c,i)=>c.style.setProperty('--i',i));
+  next.classList.add('on');st.view=id;
+  $('nav').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===id));
+  moveInd();const ab=$('nav').querySelector('[aria-selected=true]');if(ab)ab.scrollIntoView({block:'nearest',inline:'nearest'});
+  try{localStorage.setItem('brive-kit-tab',id)}catch(e){}
+  requestAnimationFrame(fitAll);
+}
+const go=id=>{if(location.hash.slice(1)===id)show(id);else location.hash=id};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
+$('home').onclick=()=>go('inicio');
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+addEventListener('resize',moveInd);
+
+/* spotlight */
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card.hov');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+
+/* fit */
+function fit(box){const i=box.firstElementChild;if(!i||!box.clientWidth)return;const w=+box.dataset.w,h=+box.dataset.h,k=Math.min(box.clientWidth/w,box.clientHeight/h);i.style.width=w+'px';i.style.height=h+'px';i.style.transform=`translate(-50%,-50%) scale(${k})`}
+function fitAll(){document.querySelectorAll('.view.on .fit').forEach(fit)}
+const ro=new ResizeObserver(()=>{fitAll();moveInd()});ro.observe($('stage'));
+const put=(id,html)=>{const b=$(id);b.innerHTML='<div class="in">'+html+'</div>';fit(b)};
+const FMT={banner:{w:1200,h:600,pad:64,lb:80,ls:88,hs:66,ss:42},post:{w:1080,h:1080,pad:88,lb:90,ls:100,hs:92,ss:56},story:{w:1080,h:1920,pad:110,lb:110,ls:120,hs:112,ss:66}};
+function card(b,f,kind){const F=FMT[f],m=msg(b),ls=F.ls*(b.t===2?2.4:b.t?1.45:1);const self=b.id==='brive';
+  return `<div class="pc ${kind}" style="width:${F.w}px;height:${F.h}px;padding:${F.pad}px;${kind==='dont'?'background:'+b.c:''}"><div class="lg"><img src="${L('brive.svg')}" alt="Brivé" style="height:${F.lb}px;max-width:40%;${self?'visibility:hidden':''}"><img src="${L(b.logo)}" alt="${esc(b.n)}" style="height:${self?F.lb:ls}px;max-width:55%"></div><div style="margin-top:auto"><h3 style="font-size:${F.hs}px;color:${kind==='do'?b.c:'#fff'}">${esc(m.h)}</h3><p style="font-size:${F.ss}px">${esc(m.s)}</p></div></div>`}
+
+/* inicio */
+const mq=B.map(b=>`<img src="${L(b.logo)}" alt="${esc(b.n)}" style="${b.t===2?'height:clamp(34px,5.4vh,54px)':b.t?'height:clamp(28px,4.4vh,44px)':''}">`).join('');
+$('marq').innerHTML=mq+mq;
+$('fan').innerHTML=['#0033a1','#60269e',G,'#4abdc9',V].map((c,i)=>`<i style="background:${c};transform:translateX(-50%) rotate(${(i-2)*5}deg);--rh:${(i-2)*16}deg"></i>`).join('');
+
+/* marca */
+const MM=[{src:'brive.svg',bg:'#ffffff',t:'Logo principal',d:'Gris 431 C con la hoja en verde 2290 C. Sobre fondos claros.'},{src:'brive-blanco.svg',bg:G,t:'Logo en negativo',d:'Letras en blanco y hoja en verde. Sólo sobre gris 431 C.'},{src:'una-solucion-brive.png',bg:'#ffffff',t:'Una solución Brivé',d:'Firma de respaldo para materiales de cada solución.'},{src:'isotipo.svg',bg:'#f5f5f7',t:'Isotipo',d:'La hoja de la é. Acento gráfico, siempre en verde 2290 C.'}];
+function renderMM(){const m=MM[st.mm],img=$('mmImg');img.style.opacity=0;img.style.filter='blur(8px)';$('mmBox').style.background=m.bg;
+  setTimeout(()=>{img.src=L(m.src);img.style.width=st.mm===3?'30%':st.mm===2?'40%':'46%';img.onload=()=>{img.style.opacity=1;img.style.filter='none'}},180);$('mmT').textContent=m.t;$('mmD').textContent=m.d;
+  $('mmSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===st.mm))}
+$('mmSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.mm=+b.dataset.m;renderMM()}});
+const AREAS=[['Atracción y Selección','Asesoría en Talento',b=>b.l==='Atracción y Selección'],['Clima y bienestar','Asesoría en Talento',b=>b.l==='Clima y bienestar'],['Liderazgo y Desarrollo','Desarrollo de talento',b=>b.a==='Liderazgo y Desarrollo'],['Comunidad','Programas Brivé',b=>b.a==='Comunidad'],['Contenido','Podcast',b=>b.a==='Contenido']];
+$('arch').innerHTML=AREAS.map(([n,s,f])=>`<div class="arow"><div class="an"><b>${n}</b><span>${s}</span></div><div class="chips">${B.filter(f).map(b=>`<button type="button" class="lchip ${b.t===2?'t2':b.t?'t':''}" data-pal="${b.id}" title="${esc(b.n)}"><img src="${L(b.logo)}" alt="${esc(b.n)}"></button>`).join('')}</div></div>`).join('');
+document.addEventListener('click',e=>{const p=e.target.closest('[data-pal]');if(p){st.pal=p.dataset.pal;renderPal();go('color')}});
+
+/* color */
+$('plist').innerHTML=`<button type="button" class="pk all" data-p="all" aria-pressed="true">${[G,V,'#4abdc9'].map(c=>`<i style="background:${c}"></i>`).join('')}<span style="margin-left:4px">Toda la paleta</span></button>`+B.map(b=>`<button type="button" class="pk ${b.t?'t':''}" data-p="${b.id}" aria-pressed="false" title="${esc(b.n)}"><img src="${L(b.logo)}" alt="${esc(b.n)}"></button>`).join('');
+$('plist').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){st.pal=b.dataset.p;renderPal()}});
+const cps=c=>`<div class="cps"><button type="button" data-cp="${c.c.toUpperCase()}">${c.c.toUpperCase()}</button><button type="button" data-cp="rgb(${rgb(c.c)})">RGB</button><button type="button" data-cp="${c.k}">CMYK</button><button type="button" data-cp="${c.p}">Pantone</button></div>`;
+const swatch=(c,area,big)=>{const d=dark(c.c);return `<div class="card sw ${d?'':'lt'} ${c.c==='#ffffff'?'white':''}" style="grid-area:${area};background:${c.c};color:${d?'#fff':'#1d1d1f'}"><div><div class="nm" style="${big?'font-size:clamp(26px,2.8vw,44px)':''}">${esc(c.n)}</div><div class="sub">${esc(c.u||'')}</div></div><div>${big?`<div class="sub" style="margin-bottom:8px">${c.p} · ${c.k} · RGB ${rgb(c.c)}</div>`:''}${cps(c)}</div></div>`};
+const badge=r=>r>=7?'<span class="tag ok">AAA</span>':r>=4.5?'<span class="tag ok">AA</span>':r>=3?'<span class="tag mid">Sólo titulares</span>':'<span class="tag bad">Evitar</span>';
+function renderPal(){
+  $('plist').querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===st.pal));
+  let h;
+  if(st.pal==='all'){
+    h=`<div class="grid swap" style="grid-template-areas:'a a b c' 'a a d e' 'f g h i';grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))">`+[['a',0,1],['b',1],['c',2],['d',3],['e',4],['f',5],['g',6],['h',7],['i',8]].map(([a,i,big])=>swatch(FULL[i],a,big)).join('')+`</div>`;
+  }else{
+    const b=B.find(x=>x.id===st.pal),main={n:b.cn,c:b.c,p:b.p,k:b.k,u:b.n},sec=b.pair==='gris'||b.c!==G?(b.pair==='gris'?C.gris:C.verde):C.verde;
+    const third=b.c===G||b.pair==='gris'?C.negro:C.gris,pairs=[[b.c,'#ffffff','Titular sobre blanco'],['#ffffff',b.c,'Blanco sobre '+b.cn],[G,'#ffffff','Texto de lectura'],['#000000',V,'Negro sobre verde']];
+    const css=`--${b.id}: ${b.c.toUpperCase()};\n--${sec===C.gris?'gris-431':'verde-2290'}: ${sec.c.toUpperCase()};\n--${third===C.gris?'gris-431':'negro'}: ${third.c.toUpperCase()};\n--blanco: #FFFFFF;`;
+    h=`<div class="grid swap" style="grid-template-areas:'a a b c' 'a a d e' 'f f g g';grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))">`+swatch(main,'a',1)+swatch(sec,'b')+swatch(third,'c')+swatch(C.blanco,'d')+
+    `<div class="card" style="grid-area:e;justify-content:space-between;align-items:center;padding:16px"><img src="${L(b.logo)}" alt="${esc(b.n)}" style="max-height:${b.t?'56%':'34%'};width:auto;margin:auto"><span class="eyebrow">${esc(b.a+(b.l?' · '+b.l:''))}</span></div>`+
+    `<div class="card combos" style="grid-area:f"><div class="eyebrow" style="margin-bottom:4px">Combinaciones y contraste</div>${pairs.map(([fg,bg,t])=>`<div class="combo" style="background:${bg};color:${fg};${bg==='#ffffff'?'box-shadow:inset 0 0 0 1px var(--line)':''}"><span>Aa · ${t}</span>${badge(ratio(fg,bg))}</div>`).join('')}</div>`+
+    `<div class="card" style="grid-area:g;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">Variables CSS</span><button class="btn ghost" type="button" data-cp="${esc(css)}" data-cpl="Variables CSS" style="height:30px;font-size:12.5px">Copiar</button></div><div class="code">${esc(css)}</div></div></div>`;
+  }
+  $('pal').innerHTML=h;
+}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cp]');if(c){e.stopPropagation();copy(c.dataset.cp,c.dataset.cpl)}});
+
+/* logos */
+function renderLogos(){
+  $('lgrid').innerHTML=ALL.map((b,i)=>`<button type="button" class="card hov lc ${b.t?'t':''}" data-lg="${i}" style="--i:${i}"><div class="pv"><span class="tag nowhite" hidden>Sin versión en blanco</span><img alt="${esc(b.n)}"></div><div class="ft"><span>${esc(b.n)}</span><span>${b.logo.endsWith('.svg')?'SVG':'PNG'}</span></div></button>`).join('');updLogos()}
+function updLogos(){[...$('lgrid').children].forEach(el=>{const b=ALL[+el.dataset.lg],bg=st.lbg==='brand'?b.c:st.lbg,d=dark(bg)&&bg!=='#ffffff',src=L(d&&b.w?b.w:b.logo),img=el.querySelector('img');
+  el.querySelector('.pv').style.background=d&&!b.w&&b.id!=='isotipo'?'#ffffff':bg;el.querySelector('.nowhite').hidden=!(d&&!b.w&&b.id!=='isotipo');if(img.getAttribute('src')!==src)img.src=src;el.classList.toggle('out',st.lf!=='all'&&b.g!==st.lf)})}
+function flip(fn){[...$('lgrid').children].forEach(e=>e.style.animation='none');const els=[...$('lgrid').children],r0=new Map(els.map(e=>[e.dataset.lg,e.getBoundingClientRect()]));fn();[...$('lgrid').children].forEach(e=>{if(e.classList.contains('out'))return;const a=r0.get(e.dataset.lg),b=e.getBoundingClientRect();if(!a||!a.width){e.animate([{opacity:0,filter:'blur(8px)',transform:'scale(.96)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:450,easing:'cubic-bezier(.22,.8,.2,1)'});return}e.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},{transform:'none'}],{duration:550,easing:'cubic-bezier(.22,.8,.2,1)'})})}
+$('lfil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.lf=b.dataset.f;$('lfil').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));flip(updLogos)});
+$('lbg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.lbg=b.dataset.b;$('lbg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));updLogos()});
+$('lgrid').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b)openSheet(ALL[+b.dataset.lg])});
+let lastFocus=null;
+function openSheet(b){lastFocus=document.activeElement;let bg=st.lbg==='brand'?b.c:st.lbg,d=dark(bg)&&bg!=='#ffffff';if(d&&!b.w&&b.id!=='isotipo'){bg='#ffffff';d=false}
+  $('shPv').style.background=bg;$('shPv').innerHTML=`<img src="${L(d&&b.w?b.w:b.logo)}" alt="${esc(b.n)}">`;
+  const svg=b.logo.endsWith('.svg');
+  $('shBd').innerHTML=`<div><div class="eyebrow">${esc(b.a+(b.l?' · '+b.l:''))}</div><div class="ttl" style="font-size:26px;margin-top:4px">${esc(b.n)}</div></div>
+  <div><div class="row2"><span>Color${b.w?'':' · original'}</span><span style="display:flex;gap:6px">${svg?`<button class="mini" type="button" data-dl="${L(b.logo)}">SVG</button><button class="mini" type="button" data-png="${L(b.logo)}">PNG</button>`:`<button class="mini" type="button" data-dl="${L(b.logo)}">PNG</button>`}</span></div>${b.w?`<div class="row2"><span>Blanco</span><span style="display:flex;gap:6px"><button class="mini" type="button" data-dl="${L(b.w)}">${b.w.endsWith('.svg')?'SVG':'PNG'}</button>${b.w.endsWith('.svg')?`<button class="mini" type="button" data-png="${L(b.w)}">PNG</button>`:''}</span></div>`:''}
+  <div class="row2"><span>Color de marca</span><span style="display:flex;gap:6px;align-items:center"><button class="mini" type="button" data-cp="${b.c.toUpperCase()}"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${b.c};margin-right:6px;vertical-align:-1px"></span>${b.c.toUpperCase()}</button>${b.id!=='isotipo'?`<button class="mini" type="button" data-cp="${V.toUpperCase()}"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${V};margin-right:6px;vertical-align:-1px"></span>${V.toUpperCase()}</button>`:''}</span></div></div>
+  <ul class="revl"><li class="ok"><span class="d">✓</span><span>${b.w?'Versión a color sobre fondos claros; versión en blanco sobre gris 431 C o fotografía oscura.':'Úsalo sobre fondos claros. No tiene versión en blanco.'}</span></li><li class="warn"><span class="d">!</span><span>No lo deformes, rotes ni recolorees, y no le agregues sombras.</span></li></ul>
+  ${B.includes(b)?`<button class="btn" type="button" data-pal="${b.id}">Ver su paleta</button>`:''}`;
+  $('sheet').classList.add('on');$('scrim').classList.add('on');setTimeout(()=>$('sheetX').focus(),50)}
+function closeAll(){$('sheet').classList.remove('on');$('cmd').classList.remove('on');$('scrim').classList.remove('on');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('sheetX').onclick=closeAll;$('scrim').onclick=closeAll;
+document.addEventListener('click',e=>{if(e.target.closest('#sheet [data-pal]'))closeAll()});
+
+/* tipografia */
+const TP=[['Display',96,900],['Título',56,900],['Titular',40,500],['Cuerpo',20,400]];
+$('tpre').innerHTML=TP.map(([n],i)=>`<button type="button" data-t="${i}" aria-pressed="false">${n}</button>`).join('');
+const WN={300:'Light',400:'Regular',500:'Medium',600:'SemiBold',700:'Bold',800:'ExtraBold',900:'Black'};
+function setType(s,w){$('ed').style.fontSize=`min(${s}px,${s/12}vw,${s/7.2}vh)`;$('ed').style.fontWeight=w;$('ed').style.letterSpacing=s>40?'-.04em':'-.01em';$('ed').style.lineHeight=s>40?1:1.35;$('tSize').value=s;$('tW').value=w;$('tSizeV').textContent=s+' px';$('tWV').textContent=w+' '+WN[w]}
+$('tpre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [,s,w]=TP[+b.dataset.t];$('tpre').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));setType(s,w)});
+$('tSize').oninput=()=>{$('tpre').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false));setType(+$('tSize').value,+$('tW').value)};
+$('tW').oninput=$('tSize').oninput;
+setType(96,700);
+
+/* checks */
+function checks(t,c){const out=[],caps=t.split(/\s+/).map(w=>w.replace(/[^\p{L}]/gu,'')).filter(w=>w.length>=3&&w===w.toUpperCase()&&w!==w.toLowerCase());
+  out.push(caps.length?['warn',`Evita ALTAS (${caps.slice(0,3).join(', ')}).`]:['ok','Altas y bajas correctas.']);
+  out.push(/brive(?!é)/i.test(t)?['warn','Escribe "Brivé" con acento.']:['ok','Brivé bien escrito.']);
+  const p=[];if(/ {2,}/.test(t))p.push('dobles espacios');if(/([!?.,])\1/.test(t))p.push('signos repetidos');if(/\s[,.;:!?]/.test(t))p.push('espacio antes de un signo');if((/!/.test(t)&&!/¡/.test(t))||(/\?/.test(t)&&!/¿/.test(t)))p.push('falta ¡ o ¿');
+  out.push(p.length?['warn','Puntuación: '+p.join(', ')+'.']:['ok','Puntuación sin errores obvios.']);
+  if(c){const r=ratio(c,'#ffffff');out.push(r>=4.5?['ok',`Titular legible (${r.toFixed(1)}:1).`]:r>=3?['ok',`Legible en tamaño grande (${r.toFixed(1)}:1).`]:['warn',`Poco contraste (${r.toFixed(1)}:1): sólo titulares grandes.`])}
+  return out.map(([k,x])=>`<li class="${k}"><span class="d">${k==='ok'?'✓':'!'}</span><span>${esc(x)}</span></li>`).join('')}
+
+/* studio */
+$('sSol').innerHTML=B.map((b,i)=>`<option value="${i}">${esc(b.n)}</option>`).join('');$('sSol').value=1;
+function syncS(){const m=msg(st.sol);$('sH').value=m.h;$('sS').value=m.s;$('sSol').value=B.indexOf(st.sol)}
+$('sSol').onchange=()=>{st.sol=B[+$('sSol').value];syncS();renderS()};
+['sH','sS'].forEach(id=>$(id).addEventListener('input',()=>{st.msg[st.sol.id]={h:$('sH').value,s:$('sS').value};renderS(true)}));
+$('sReset').onclick=()=>{delete st.msg[st.sol.id];syncS();renderS()};
+$('sCmp').onchange=()=>{st.cmp=$('sCmp').checked;renderS()};
+$('sFmt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.fmt=b.dataset.f;$('sFmt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderS()});
+function renderS(quiet){const b=st.sol,F=FMT[st.fmt],m=msg(b);$('sSize').textContent=F.w+' × '+F.h+' px';
+  const fr=$('frames');fr.className='frames'+(st.cmp&&st.fmt==='banner'?' v':'');
+  if(quiet&&$('fDo')){put('fDo',card(b,st.fmt,'do'));if(st.cmp)put('fDont',card(b,st.fmt,'dont'))}
+  else{fr.innerHTML=`<div class="frm swap"><div class="nm"><span class="tag ok">✓ Correcto</span>${esc(b.n)}</div><div class="fit" data-w="${F.w}" data-h="${F.h}" id="fDo"></div></div>`+(st.cmp?`<div class="frm swap"><div class="nm"><span class="tag bad">✕ Incorrecto</span>Fondo de color, logos en blanco, ALTAS</div><div class="fit" data-w="${F.w}" data-h="${F.h}" id="fDont"></div></div>`:'');
+    put('fDo',card(b,st.fmt,'do'));if(st.cmp)put('fDont',card(b,st.fmt,'dont'))}
+  $('sRev').innerHTML=checks(m.h+' '+m.s,b.c)}
+
+/* guias */
+const GB=B.filter(b=>!/^Escribe/.test(b.h)&&b.c!==G&&b.id!=='operativos');
+$('gpills').innerHTML=GB.map((b,i)=>`<button type="button" class="pill" data-i="${i}" aria-pressed="${i===0}"><i style="background:${b.c}"></i>${esc(b.n)}</button>`).join('');
+$('gpills').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.gsol=GB[+b.dataset.i];$('gpills').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderG()});
+$('gseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.g=b.dataset.g;$('gseg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  ['gp','gl','gw'].forEach(id=>{const on=id==='g'+st.g;$(id).hidden=!on;if(on){$(id).querySelectorAll('.card').forEach((c,i)=>{c.style.setProperty('--i',i);c.style.animation='none';c.offsetWidth;c.style.animation=''})}});$('gpills').hidden=st.g!=='p';renderG()});
+const MIS=[['No deformar','Escala siempre en proporción.','transform:scaleX(1.6) scaleY(.8)'],['No rotar','El logo va siempre horizontal.','transform:rotate(-14deg)'],['No cambiar colores','Sólo gris 431 C y verde 2290 C, o la versión en blanco.','filter:hue-rotate(150deg) saturate(1.6)'],['No agregar efectos','Sin sombras, contornos, brillos ni degradados.','filter:drop-shadow(5px 6px 0 #b0c640) drop-shadow(0 0 8px #000)'],['No usar sin contraste','Gris sobre fondos claros; blanco sobre gris.','','background:#5b6670'],['No reescribir el logo','Usa el archivo oficial, nunca texto en Figtree.','',null,1]];
+$('gl').innerHTML=MIS.map(([t,d,sty,bg,txt])=>`<div class="card mis"><div class="art" style="${bg||''}">${txt?'<span style="font-weight:700;font-size:clamp(34px,4vw,60px);color:#5b6670;letter-spacing:-.03em">Brivé</span>':`<img src="${L('brive.svg')}" alt="" style="${sty}">`}</div><div class="cap"><span class="ic">✕</span><div><b>${t}</b><span>${d}</span></div></div></div>`).join('');
+function renderG(){if(st.g==='p'){put('gDo',card(st.gsol,'banner','do'));put('gDont',card(st.gsol,'banner','dont'))}}
+function runCopy(){const v=$('copy').value;$('copyRev').innerHTML=checks(v);
+  $('copyFix').textContent=/\p{Lu}{3,}/u.test(v)?'Sugerencia: '+v.toLowerCase().replace(/brive(?!é)/g,'brivé').replace(/(^\s*|[.!?¡¿]\s*)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\bbrivé/g,'Brivé').replace(/!+/g,'!').replace(/^([^¡]*)!$/,'¡$1!'):'Sin cambios sugeridos.'}
+$('copy').addEventListener('input',runCopy);
+
+/* descargas */
+const FILES=[...ALL.flatMap(b=>{const r=[{n:b.n,sub:'Color',f:b.logo,th:b.logo}];if(b.w)r.push({n:b.n,sub:'Blanco',f:b.w,th:b.w,dk:1});return r}),{n:'Figtree',sub:'Tipografía',font:1}];
+function renderFiles(){const q=$('fq').value.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+  $('fgrid').innerHTML=FILES.filter(f=>(f.n+' '+f.sub).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').includes(q)).map(f=>f.font?`<div class="fi"><span class="th"><b style="font-size:18px">Aa</b></span><span class="n">${f.n}<span>${f.sub}</span></span><span class="bs"><button class="mini" type="button" data-dl="fonts/Figtree-Variable.ttf">TTF</button></span></div>`:
+  `<div class="fi"><span class="th" style="${f.dk?'background:#5b6670':''}"><img src="${L(f.th)}" alt=""></span><span class="n">${esc(f.n)}<span>${f.sub}</span></span><span class="bs">${f.f.endsWith('.svg')?`<button class="mini" type="button" data-dl="${L(f.f)}">SVG</button><button class="mini" type="button" data-png="${L(f.f)}">PNG</button>`:`<button class="mini" type="button" data-dl="${L(f.f)}">PNG</button>`}</span></div>`).join('')||'<div class="eyebrow">No hay archivos con ese nombre.</div>'}
+$('fq').addEventListener('input',renderFiles);
+
+/* downloads */
+let DL=null;
+if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d}).catch(()=>{});
+async function save(name,get){
+  try{const data=await get();
+    if(DL){await DL.save({filename:name,data})}
+    else{const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)}
+    toast('Descargado')}
+  catch(e){if(e&&e.code==='declined')return;toast('No se pudo descargar'+(e&&e.code?' ('+e.code+')':''))}}
+const getBlob=p=>fetch(p).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()});
+async function svgToPng(p,W=2400){const txt=await (await fetch(p)).text();const url=URL.createObjectURL(new Blob([txt],{type:'image/svg+xml'}));const img=new Image();await new Promise((ok,ko)=>{img.onload=ok;img.onerror=ko;img.src=url});const k=W/img.naturalWidth,cv=document.createElement('canvas');cv.width=W;cv.height=Math.round(img.naturalHeight*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);return new Promise(ok=>cv.toBlob(ok,'image/png'))}
+const base=p=>p.split('/').pop();
+document.addEventListener('click',e=>{const d=e.target.closest('[data-dl]');if(d){save('Brive - '+base(d.dataset.dl),()=>getBlob(d.dataset.dl));return}const g=e.target.closest('[data-png]');if(g)save('Brive - '+base(g.dataset.png).replace('.svg','.png'),()=>svgToPng(g.dataset.png))});
+const loadZip=()=>window.JSZip?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+function kit(){toast('Preparando el kit…');save('Brive Brand Kit 2027.zip',async()=>{await loadZip();const z=new JSZip(),fs=new Set();ALL.forEach(b=>{fs.add(b.logo);if(b.w)fs.add(b.w)});
+  for(const f of fs){z.file((f.endsWith('.png')?'PNG/':'SVG/')+f,await getBlob(L(f)));if(f.endsWith('.svg'))z.file('PNG/'+f.replace('.svg','.png'),await svgToPng(L(f)))}
+  z.file('Tipografia/Figtree-Variable.ttf',await getBlob('fonts/Figtree-Variable.ttf'));z.file('Tipografia/OFL.txt',await getBlob('fonts/OFL.txt'));
+  z.file('Colores.txt',FULL.map(c=>`${c.n} — ${c.u}\n${c.p} · ${c.k} · RGB ${rgb(c.c)} · ${c.c.toUpperCase()}\n`).join('\n'));return z.generateAsync({type:'blob'})})}
+$('kit').onclick=kit;$('kit2').onclick=kit;
+
+/* command palette */
+const CMDS=[...VIEWS.map(([id,n])=>({t:n,k:'Sección',run:()=>go(id)})),...B.map(b=>({t:b.n,k:'Paleta',run:()=>{st.pal=b.id;renderPal();go('color')}})),...ALL.map(b=>({t:'Logo '+b.n,k:'Logos',run:()=>{go('logos');setTimeout(()=>openSheet(b),300)}})),{t:'Descargar kit completo',k:'Acción',run:kit},{t:'Probar una pieza en Studio',k:'Acción',run:()=>go('studio')}];
+let ci=0,cres=[];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+function renderCmd(){const q=norm($('cq').value.trim());cres=CMDS.filter(c=>norm(c.t+' '+c.k).includes(q)).slice(0,9);ci=Math.min(ci,Math.max(cres.length-1,0));
+  $('cl').innerHTML=cres.map((c,i)=>`<li role="option" data-ci="${i}" aria-selected="${i===ci}">${esc(c.t)}<span>${c.k}</span></li>`).join('')||'<li>Sin resultados</li>'}
+function openCmd(){lastFocus=document.activeElement;$('cmd').classList.add('on');$('scrim').classList.add('on');$('cq').value='';ci=0;renderCmd();setTimeout(()=>$('cq').focus(),30)}
+function runCmd(i){const c=cres[i];if(!c)return;closeAll();c.run()}
+$('openK').onclick=openCmd;
+$('cq').addEventListener('input',()=>{ci=0;renderCmd()});
+$('cq').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){ci=Math.min(ci+1,cres.length-1);renderCmd();e.preventDefault()}if(e.key==='ArrowUp'){ci=Math.max(ci-1,0);renderCmd();e.preventDefault()}if(e.key==='Enter')runCmd(ci)});
+$('cl').addEventListener('click',e=>{const l=e.target.closest('[data-ci]');if(l)runCmd(+l.dataset.ci)});
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('cmd').classList.contains('on')?closeAll():openCmd();return}
+  if(e.key==='Escape'){closeAll();return}
+  if(e.target.matches('input,textarea,select,[contenteditable]'))return;
+  const i=VIEWS.findIndex(v=>v[0]===st.view);if(e.key==='ArrowRight'&&i<VIEWS.length-1)go(VIEWS[i+1][0]);if(e.key==='ArrowLeft'&&i>0)go(VIEWS[i-1][0]);if(e.key==='/'){e.preventDefault();openCmd()}});
+
+/* boot */
+renderMM();renderPal();renderLogos();syncS();renderS();renderG();runCopy();renderFiles();
+let start=location.hash.slice(1);if(!start){try{start=localStorage.getItem('brive-kit-tab')||''}catch(e){}}
+show(start||'inicio',true);
+const pre=$('pre'),bar=$('preBar'),srcs=[...new Set(ALL.flatMap(b=>[b.logo,b.w].filter(Boolean)))];let done=0;
+const tick=()=>{done++;bar.style.width=Math.round(done/(srcs.length+1)*100)+'%'};
+const loads=srcs.map(s=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>{tick();r()};i.src=L(s)}));
+const fontsReady=(document.fonts?document.fonts.ready:Promise.resolve()).then(tick);
+const minT=new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion:reduce)').matches?0:1700));
+const maxT=new Promise(r=>setTimeout(r,4500));
+let gone=false;const finish=()=>{if(gone)return;gone=true;bar.style.width='100%';setTimeout(()=>{pre.classList.add('out');document.body.classList.add('ready');moveInd();fitAll();setTimeout(()=>pre.remove(),1000)},250)};
+Promise.race([Promise.all([Promise.all(loads),fontsReady,minT]),maxT]).then(finish);
+pre.addEventListener('click',finish);
+}
+</script>
+</body>
+</html>
