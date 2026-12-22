@@ -267,6 +267,20 @@ textarea.bv-input{height:auto;min-height:72px;padding:10px 12px;resize:vertical;
 .qc{display:flex;flex-direction:column;gap:10px;padding:14px}
 .qc .pv{background:var(--bv-bg);border-radius:14px;padding:14px;aspect-ratio:1;display:grid;place-items:center;cursor:pointer}
 .qc .pv svg{width:100%;height:100%;display:block}
+.dlg-scrim{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;animation:dlgIn .2s ease both}
+.dlg{width:100%;max-width:440px;padding:24px;display:flex;flex-direction:column;gap:12px;animation:dlgPop .35s var(--bv-spring) both}
+.dlg h2{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.dlg p{color:var(--bv-mute);font-size:14.5px;line-height:1.5}.dlg p b{color:var(--bv-ink)}
+.dlg-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+#dlgYes.danger{background:var(--bv-danger,#ff3b30);color:#fff}#dlgYes:disabled{opacity:.35;cursor:not-allowed}
+@keyframes dlgIn{from{opacity:0}}@keyframes dlgPop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.lockb{border:0;background:none;padding:3px;line-height:0;color:var(--bv-faint);cursor:pointer;border-radius:8px;transition:color .2s,transform .2s var(--bv-spring)}
+.lockb svg{width:17px;height:17px}.lockb:hover{color:var(--bv-ink);transform:scale(1.12)}.lockb[aria-pressed=true]{color:var(--bv-ink)}
+.inuse{background:#1d1d1f;color:#fff;gap:5px}.inuse svg{width:11px;height:11px}
+.qc.locked [data-act=del]{opacity:.35}
+#save.is-locked{background:var(--bv-bg);color:var(--bv-mute);box-shadow:none}
+#editing{max-width:520px;text-align:right;line-height:1.35}
+.lrow .lk{display:inline-flex;align-items:center;gap:5px}
 .qh{display:flex;align-items:center;gap:6px}.qh h3{flex:1}
 .star{border:0;background:none;padding:2px 4px;font-size:19px;line-height:1;color:var(--bv-faint);cursor:pointer;border-radius:8px;transition:transform .2s var(--bv-spring),color .2s}
 .star:hover{color:var(--bv-ink);transform:scale(1.15)}.star[aria-pressed=true]{color:#e8a400}
@@ -360,7 +374,7 @@ textarea.bv-input{height:auto;min-height:72px;padding:10px 12px;resize:vertical;
 </section>
 <!-- MIS CODIGOS -->
 <section class="view" id="vList" hidden>
-  <div class="lbar"><input class="bv-input" type="search" id="q" placeholder="Buscar por nombre o contenido" aria-label="Buscar códigos"><div class="chips" id="fType"></div><span class="sp"></span><button class="bv-btn bv-btn--ghost bv-btn--sm" type="button" id="exportBtn">Exportar</button><label class="bv-btn bv-btn--ghost bv-btn--sm" style="cursor:pointer">Importar<input type="file" id="importIn" accept="application/json,.json" hidden></label></div>
+  <div class="lbar"><input class="bv-input" type="search" id="q" placeholder="Buscar por nombre o contenido" aria-label="Buscar códigos"><div class="chips" id="fType"></div><span class="sp"></span><button class="bv-btn bv-btn--ghost bv-btn--sm" type="button" id="lockAll">Marcar todos en uso</button><button class="bv-btn bv-btn--ghost bv-btn--sm" type="button" id="exportBtn">Exportar</button><label class="bv-btn bv-btn--ghost bv-btn--sm" style="cursor:pointer">Importar<input type="file" id="importIn" accept="application/json,.json" hidden></label></div>
   <div class="grid" id="list"></div>
   <p class="bv-help">Tus códigos se guardan en este navegador. Usa Exportar para respaldarlos o pasárselos a alguien del equipo, e Importar para cargarlos.</p>
 </section>
@@ -382,6 +396,7 @@ textarea.bv-input{height:auto;min-height:72px;padding:10px 12px;resize:vertical;
 </div>
 </div>
 <div class="bv-toast" role="status"><i>✓</i><span></span></div>
+<div class="dlg-scrim" id="dlg" hidden><div class="dlg bv-card" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP"><h2 id="dlgT"></h2><p id="dlgP"></p><div class="bv-field" id="dlgTypeWrap" hidden><label for="dlgIn" id="dlgL"></label><input class="bv-input" id="dlgIn" autocomplete="off" spellcheck="false"></div><div class="dlg-acts"><button class="bv-btn bv-btn--ghost" type="button" id="dlgNo">Cancelar</button><button class="bv-btn" type="button" id="dlgYes">Confirmar</button></div></div></div>
 
 <!-- qrcode-generator 1.4.4 · (c) Kazuhiko Arase · MIT -->
 <script>// Copyright (c) 2009 Kazuhiko Arase
@@ -444,6 +459,17 @@ function bvPreload(el, minMs){
 <script>
 {
 const $=id=>document.getElementById(id);
+const ICL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ICU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>';
+/* ventana de confirmación: doble paso para borrar, desbloquear o cambiar algo en uso */
+function ask({title,text,yes='Confirmar',danger=false,word=''}){return new Promise(res=>{const d=$('dlg'),y=$('dlgYes'),inp=$('dlgIn'),prev=document.activeElement;
+  $('dlgT').textContent=title;$('dlgP').innerHTML=text;y.textContent=yes;y.className='bv-btn'+(danger?' danger':'');$('dlgTypeWrap').hidden=!word;inp.value='';
+  if(word){$('dlgL').innerHTML='Para confirmar, escribe <b>'+esc(word)+'</b>';y.disabled=true}else y.disabled=false;d.hidden=false;
+  setTimeout(()=>(word?inp:$('dlgNo')).focus(),40);
+  const done=v=>{d.hidden=true;document.removeEventListener('keydown',key,true);inp.oninput=inp.onkeydown=y.onclick=$('dlgNo').onclick=d.onclick=null;if(prev&&prev.focus)try{prev.focus()}catch(e){}res(v)};
+  const key=e=>{if(e.key==='Escape'){e.preventDefault();done(false)}};document.addEventListener('keydown',key,true);
+  inp.oninput=()=>{y.disabled=inp.value.trim().toLowerCase()!==word.toLowerCase()};inp.onkeydown=e=>{if(e.key==='Enter'&&!y.disabled)done(true)};
+  y.onclick=()=>done(true);$('dlgNo').onclick=()=>done(false);d.onclick=e=>{if(e.target===d)done(false)}})}
 const _toast=bvToast;bvToast=(m,bad)=>{const i=document.querySelector('.bv-toast i');if(i){i.textContent=bad?'!':'✓';i.style.background=bad?'var(--bv-warning)':''}_toast(m)};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lum=h=>{const c=[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
@@ -746,17 +772,19 @@ const setH=h=>{try{localStorage.setItem(HK,JSON.stringify(h))}catch(e){bvToast('
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const autoName=()=>{const v=st.vals[st.type];return st.type==='url'?[v.camp,v.cont].filter(Boolean).join(' · ')||'Enlace':st.type==='vcard'?(v.first+' '+v.last).trim():st.type==='wifi'?'Wi-Fi '+v.ssid:st.type==='email'?'Correo a '+v.to:TN[st.type]};
 const snapshot=()=>({type:st.type,vals:JSON.parse(JSON.stringify(st.vals[st.type])),brand:st.brand.id,design:{mod:st.mod,eyeO:st.eyeO,eyeI:st.eyeI,center:st.center,msize:st.msize,space:st.space,img:st.img,colors:{...st.colors},frame:st.frame,cta:st.cta[st.type]},text:cur.p.text});
-$('save').onclick=async()=>{if(busy)return;busy=true;try{const s=await ensureShort();if(s==='err')return;
+$('save').onclick=async()=>{if(st.locked){bvToast('Está en uso: desbloquéalo en Mis códigos o duplícalo para hacer cambios',1);return}if(busy)return;busy=true;try{const s=await ensureShort();if(s==='err')return;
   const v=st.vals.url;if(st.type==='url'&&v.short&&v.code&&s!=='created'){const p=payload('url',v,st.brand);if(!p.err&&p.dest!==v.linkedDest){const r=await api('PATCH',{code:v.code,url:p.dest});if(!r.ok){bvToast(r.msg,1);return}v.linkedDest=p.dest;bvToast('Destino actualizado: el QR impreso ya lleva a la nueva página')}}
   await doSave(false)}finally{busy=false}};
-async function doSave(quiet){if(!cur)return;const h=getH(),now=new Date().toISOString(),name=st.name.trim()||autoName();
+async function doSave(quiet){if(!cur||st.locked)return;const h=getH(),now=new Date().toISOString(),name=st.name.trim()||autoName();
   if(st.editId&&h.find(x=>x.id===st.editId)){const i=h.findIndex(x=>x.id===st.editId);h[i]={...h[i],...snapshot(),name,updated:now};h.unshift(h.splice(i,1)[0]);setH(h);if(!quiet)bvToast('Cambios guardados')}
   else{const it={id:uid(),name,...snapshot(),created:now,updated:now};h.unshift(it);setH(h);st.editId=it.id;bvToast(quiet?'Link corto creado y guardado en Mis códigos':'Guardado en Mis códigos')}
   st.name=name;$('qName').value=name;showEditing()}
-function showEditing(){const e=$('editing');if(st.editId){const it=getH().find(x=>x.id===st.editId);e.hidden=!it;if(it)e.textContent='Editando: '+it.name;$('save').textContent='Guardar cambios'}else{e.hidden=true;$('save').textContent='Guardar'}}
+function showEditing(){const e=$('editing'),sv=$('save');if(st.editId){const it=getH().find(x=>x.id===st.editId);e.hidden=!it;st.locked=!!(it&&it.lock);
+    if(it)e.innerHTML=st.locked?'🔒 <b>'+esc(it.name)+'</b> está en uso: puedes descargarlo, pero los cambios no se guardan. Duplícalo para hacer una variante.':'Editando: '+esc(it.name);sv.textContent=st.locked?'En uso':'Guardar cambios'}
+  else{st.locked=false;e.hidden=true;sv.textContent='Guardar'}sv.classList.toggle('is-locked',!!st.locked)}
 async function load(it,asCopy){st.type=it.type;st.vals=defVals();st.vals[it.type]=JSON.parse(JSON.stringify(it.vals));st.cta=defCta();st.cta[it.type]=it.design.cta;st.brand=BR.find(x=>x.id===it.brand)||BR[0];
   const d=normD(it);st.mod=d.mod;st.eyeO=d.eyeO;st.eyeI=d.eyeI;st.center=d.center;st.msize=d.msize;st.space=d.space;st.img=d.img||null;st.imgEl=d.img?await loadImg(d.img):null;st.colors={...d.colors};st.frame=d.frame;
-  st.editId=asCopy?null:it.id;st.name=asCopy?it.name+' (copia)':it.name;$('qName').value=st.name;
+  st.editId=asCopy?null:it.id;st.locked=!asCopy&&!!it.lock;st.name=asCopy?it.name+' (copia)':it.name;$('qName').value=st.name;
   $('types').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===st.type));renderFields();$('cta').value=st.cta[st.type];syncDesign();showEditing();setView('create');render()}
 /* códigos guardados con versiones anteriores */
 function normD(it){const b=BR.find(x=>x.id===it.brand)||BR[0],d={...it.design};if(!d.space)d.space=d.center==='brand'?'square':'cut';if(d.center==='brand')d.center=['brive','conmigo','toptalents'].includes(it.brand)?'leaf':'e';d.msize=d.msize||'m';d.colors={...d.colors};if(!d.colors.mk)d.colors.mk=b.c;return d}
@@ -771,14 +799,22 @@ function renderList(){const all=getH(),q=slug($('q').value);const h=all.filter(i
   if(!h.length){$('list').innerHTML=st.filter==='fav'&&!q?'<div class="empty"><b>Aún no hay principales</b><span>Toca la estrella ☆ de un código para tenerlo siempre hasta arriba.</span></div>':'<div class="empty"><b>Sin resultados</b><span>Prueba con otra palabra o quita el filtro.</span></div>';return}
   h.sort((a,b)=>(b.fav?1:0)-(a.fav?1:0));
   $('list').innerHTML=h.map((it,i)=>{let th='';try{th=toSVG(itemGeom(it,false),true)}catch(e){}const b=BR.find(x=>x.id===it.brand)||BR[0];
-    return `<article class="bv-card bv-card--hover qc bv-rise${it.fav?' fav':''}" style="--i:${Math.min(i,12)}" data-id="${it.id}"><div class="pv" data-act="edit" title="Editar">${th}</div><div class="qh"><h3 title="${esc(it.name)}">${esc(it.name)}</h3><button class="star" type="button" data-act="fav" aria-pressed="${!!it.fav}" aria-label="${it.fav?'Quitar de principales':'Marcar como principal'}" title="${it.fav?'Principal':'Marcar como principal'}">${it.fav?'★':'☆'}</button></div><div class="meta"><span class="bv-tag">${esc(TN[it.type]||it.type)}</span><span class="bv-tag" style="gap:6px"><i style="width:8px;height:8px;border-radius:50%;background:${b.c===G?V:b.c}"></i>${esc(b.n)}</span>${it.vals&&it.vals.code?`<span class="bv-tag bv-tag--ok" data-clicks="${esc(it.vals.code)}">${LINKS&&LINKS[it.vals.code]?LINKS[it.vals.code].clicks+' escaneos':'Link corto'}</span>`:''}</div><span class="date">${esc(fmtDate(it.updated||it.created))}</span><div class="row"><button class="bv-btn bv-btn--sm" type="button" data-act="png">PNG</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-act="edit">Editar</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-act="dup" aria-label="Duplicar">⧉</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-act="del" aria-label="Eliminar">✕</button></div></article>`}).join('')}
+    return `<article class="bv-card bv-card--hover qc bv-rise${it.fav?' fav':''}${it.lock?' locked':''}" style="--i:${Math.min(i,12)}" data-id="${it.id}"><div class="pv" data-act="edit" title="Editar">${th}</div><div class="qh"><h3 title="${esc(it.name)}">${esc(it.name)}</h3><button class="lockb" type="button" data-act="lock" aria-pressed="${!!it.lock}" aria-label="${it.lock?'En uso: desbloquear':'Marcar como en uso'}" title="${it.lock?'En uso: protegido contra cambios y borrado':'Marcar como en uso'}">${it.lock?ICL:ICU}</button><button class="star" type="button" data-act="fav" aria-pressed="${!!it.fav}" aria-label="${it.fav?'Quitar de principales':'Marcar como principal'}" title="${it.fav?'Principal':'Marcar como principal'}">${it.fav?'★':'☆'}</button></div><div class="meta">${it.lock?`<span class="bv-tag inuse">${ICL}En uso</span>`:''}<span class="bv-tag">${esc(TN[it.type]||it.type)}</span><span class="bv-tag" style="gap:6px"><i style="width:8px;height:8px;border-radius:50%;background:${b.c===G?V:b.c}"></i>${esc(b.n)}</span>${it.vals&&it.vals.code?`<span class="bv-tag bv-tag--ok" data-clicks="${esc(it.vals.code)}">${LINKS&&LINKS[it.vals.code]?LINKS[it.vals.code].clicks+' escaneos':'Link corto'}</span>`:''}</div><span class="date">${esc(fmtDate(it.updated||it.created))}</span><div class="row"><button class="bv-btn bv-btn--sm" type="button" data-act="png">PNG</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-act="edit">Editar</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-act="dup" aria-label="Duplicar">⧉</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-act="del" aria-label="Eliminar">✕</button></div></article>`}).join('')}
 $('list').addEventListener('click',async e=>{const go=e.target.closest('[data-go]');if(go){setView('create');return}
   const a=e.target.closest('[data-act]');if(!a)return;const card=a.closest('[data-id]'),h=getH(),it=h.find(x=>x.id===card.dataset.id);if(!it)return;const act=a.dataset.act;
   if(act==='fav'){it.fav=!it.fav;setH(h);renderList();bvToast(it.fav?'Marcado como principal':'Quitado de principales');return}
+  if(act==='lock'){if(!it.lock){it.lock=true;setH(h);renderList();bvToast('En uso: ya no se puede cambiar ni borrar');return}
+    if(!await ask({title:'¿Desbloquear “'+it.name+'”?',text:'Está marcado como <b>en uso</b>. Si lo desbloqueas y le cambias colores o contenido, ya no será igual al que está impreso o publicado.',yes:'Desbloquear'}))return;
+    const h2=getH(),it2=h2.find(x=>x.id===it.id);if(it2){it2.lock=false;setH(h2)}renderList();bvToast('Desbloqueado');return}
   if(act==='edit')load(it,false);
   if(act==='dup')load(it,true);
-  if(act==='del'){if(card.dataset.confirm){setH(h.filter(x=>x.id!==it.id));if(st.editId===it.id){st.editId=null;showEditing()}renderList();bvToast('Código eliminado')}else{card.dataset.confirm=1;a.textContent='¿Borrar?';setTimeout(()=>{if(card.isConnected){delete card.dataset.confirm;a.textContent='✕'}},2500)}}
+  if(act==='del'){if(it.lock){bvToast('Está en uso: desbloquéalo con el candado para poder borrarlo',1);return}
+    const ok=await ask({title:'¿Borrar “'+it.name+'”?',text:(it.vals&&it.vals.code?'Se quita de Mis códigos. Su link corto <b>sigue activo</b> en Links cortos y los QR impresos siguen funcionando.':'Se quita de Mis códigos de este navegador. Si ya lo descargaste o imprimiste, ese QR <b>sigue funcionando</b>.')+' Esto no se puede deshacer.',yes:'Borrar',danger:true});
+    if(!ok)return;setH(getH().filter(x=>x.id!==it.id));if(st.editId===it.id){st.editId=null;st.locked=false;showEditing()}renderList();bvToast('Código eliminado')}
   if(act==='png'){const im=it.design.img?await loadImg(it.design.img):null;const g=itemGeom(it,it.design.frame,im);save(fileBase(it.name,it.type,BR.find(x=>x.id===it.brand)||BR[0])+'.png',await pngOf(g,st.size))}});
+$('lockAll').onclick=async()=>{const h=getH(),n=h.filter(x=>!x.lock).length;if(!n){bvToast('Todos ya están en uso');return}
+  if(!await ask({title:'¿Marcar '+n+' códigos como en uso?',text:'Quedan protegidos: no se pueden cambiar ni borrar hasta que los desbloquees uno por uno con el candado. Puedes seguir descargándolos y duplicándolos.',yes:'Marcar en uso'}))return;
+  const h2=getH();h2.forEach(x=>x.lock=true);setH(h2);renderList();bvToast(n+' códigos marcados en uso')};
 $('exportBtn').onclick=()=>{const h=getH();if(!h.length){bvToast('No hay códigos para exportar',1);return}const d=new Date();save(`brive-qr-codigos-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,new Blob([JSON.stringify({app:'brive-qr',version:1,codes:h},null,2)],{type:'application/json'}))};
 $('importIn').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text()),codes=Array.isArray(data)?data:data.codes;if(!Array.isArray(codes))throw 0;
   const h=getH(),ids=new Set(h.map(x=>x.id));let n=0;codes.forEach(c=>{if(c&&c.id&&c.text&&c.design&&!ids.has(c.id)){h.push(c);n++}});setH(h);renderList();bvToast(n?`${n} códigos importados`:'Esos códigos ya estaban')}catch(err){bvToast('Ese archivo no es un respaldo de Brivé QR',1)}e.target.value=''});
@@ -798,7 +834,7 @@ function renderLinks(){const q=slug($('lq').value),L=LST.filter(l=>!q||slug(l.na
   if(lMsg){$('lList').innerHTML=`<div class="empty"><div class="leafi"></div><b>Links cortos</b><span>${esc(lMsg)}</span></div>`;return}
   if(!LST.length){$('lList').innerHTML='<div class="empty"><div class="leafi"></div><b>Aún no hay links cortos</b><span>Pega un enlace largo arriba y dale “Acortar”, o activa “Link corto” al crear un QR de tipo Enlace.</span></div>';return}
   if(!L.length){$('lList').innerHTML='<div class="empty"><b>Sin resultados</b></div>';return}
-  $('lList').innerHTML=L.map((l,i)=>`<article class="bv-card lrow bv-rise${l.off?' off':''}" style="--i:${Math.min(i,12)}" data-code="${esc(l.code)}"><div><h3 title="${esc(l.name||l.code)}">${esc(l.name||l.code)}${l.off?' · pausado':''}</h3><div class="sl">${esc(SHORT.replace(/^https?:\/\//,'')+l.code)}</div><div class="ds" title="${esc(l.url)}">→ ${esc(l.url)}</div></div><div class="num"><b>${l.clicks}</b><span>${l.last?'último '+esc(fmtDate(l.last)):'sin visitas'}</span></div><div class="row"><button class="bv-btn bv-btn--sm" type="button" data-copy="${esc(SHORT+l.code)}">Copiar</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="qr">Hacer QR</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="dest">Cambiar destino</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="off">${l.off?'Activar':'Pausar'}</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="del" aria-label="Borrar link">✕</button></div></article>`).join('')}
+  $('lList').innerHTML=L.map((l,i)=>`<article class="bv-card lrow bv-rise${l.off?' off':''}" style="--i:${Math.min(i,12)}" data-code="${esc(l.code)}"><div><h3 title="${esc(l.name||l.code)}">${esc(l.name||l.code)}${l.off?' · pausado':''}</h3><div class="sl">${esc(SHORT.replace(/^https?:\/\//,'')+l.code)}</div><div class="ds" title="${esc(l.url)}">→ ${esc(l.url)}</div></div><div class="num"><b>${l.clicks}</b><span>${l.last?'último '+esc(fmtDate(l.last)):'sin visitas'}</span></div><div class="row"><button class="bv-btn bv-btn--sm" type="button" data-copy="${esc(SHORT+l.code)}">Copiar</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="qr">Hacer QR</button>${l.locked?`<span class="bv-tag inuse lk">${ICL}En uso</span><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="unlock">Desbloquear</button>`:`<button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="dest">Cambiar destino</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="off">${l.off?'Activar':'Pausar'}</button><button class="bv-btn bv-btn--sm bv-btn--ghost lk" type="button" data-l="lock" title="Protege el link contra cambios y borrado">${ICU}En uso</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="del" aria-label="Borrar link">✕</button>`}</div></article>`).join('')}
 $('lq').addEventListener('input',renderLinks);
 $('lRefresh').onclick=loadLinks;
 $('lKeyBtn').onclick=()=>{setKey('');$('lKey').innerHTML=keyField();const i=$('lKey').querySelector('input');if(i)i.focus()};
@@ -814,9 +850,14 @@ $('lList').addEventListener('click',async e=>{const a=e.target.closest('[data-l]
     $('types').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='url'));renderFields();$('cta').value=st.cta.url;showEditing();setView('create');render();return}
   if(act==='dest'){if(row.querySelector('.edit'))return;row.insertAdjacentHTML('beforeend',`<div class="edit"><input class="bv-input" type="url" value="${esc(l.url)}" aria-label="Nuevo destino"><button class="bv-btn bv-btn--sm bv-btn--accent" type="button" data-l="destSave">Guardar</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="destCancel">Cancelar</button></div>`);row.querySelector('.edit input').focus();return}
   if(act==='destCancel'){row.querySelector('.edit').remove();return}
-  if(act==='destSave'){const r=await api('PATCH',{code,url:row.querySelector('.edit input').value.trim()});if(!r.ok){bvToast(r.msg,1);return}bvToast('Destino actualizado');syncLocal(code,r.data.url);loadLinks();return}
-  if(act==='off'){const r=await api('PATCH',{code,off:!l.off});if(!r.ok){bvToast(r.msg,1);return}bvToast(l.off?'Link activado':'Link pausado: quien lo abra verá un aviso');loadLinks();return}
-  if(act==='del'){if(!row.dataset.confirm){row.dataset.confirm=1;a.textContent='¿Borrar? Los QR impresos dejarán de funcionar';setTimeout(()=>{if(row.isConnected){delete row.dataset.confirm;a.textContent='✕'}},4000);return}
+  if(act==='lock'){const r=await api('PATCH',{code,locked:true});if(!r.ok){bvToast(r.msg,1);return}bvToast('En uso: el link ya no se puede cambiar, pausar ni borrar');loadLinks();return}
+  if(act==='unlock'){if(!await ask({title:'¿Desbloquear '+code+'?',text:'Este link está <b>en uso</b>. Al desbloquearlo se podrá cambiar su destino, pausarlo o borrarlo, y eso afecta a todos los QR que lo llevan.',yes:'Desbloquear'}))return;
+    const r=await api('PATCH',{code,locked:false});if(!r.ok){bvToast(r.msg,1);return}bvToast('Desbloqueado');loadLinks();return}
+  if(act==='destSave'){const nu=row.querySelector('.edit input').value.trim();if(!await ask({title:'¿Cambiar el destino de '+code+'?',text:'Todos los QR y links que ya usan <b>'+esc(code)+'</b> llevarán a:<br><b>'+esc(nu)+'</b>',yes:'Cambiar destino'}))return;
+    const r=await api('PATCH',{code,url:nu});if(!r.ok){bvToast(r.msg,1);return}bvToast('Destino actualizado');syncLocal(code,r.data.url);loadLinks();return}
+  if(act==='off'){if(!l.off&&!await ask({title:'¿Pausar '+code+'?',text:'Quien escanee o abra este link verá un aviso de que ya no está activo, hasta que lo actives otra vez.',yes:'Pausar'}))return;
+    const r=await api('PATCH',{code,off:!l.off});if(!r.ok){bvToast(r.msg,1);return}bvToast(l.off?'Link activado':'Link pausado: quien lo abra verá un aviso');loadLinks();return}
+  if(act==='del'){if(!await ask({title:'¿Borrar el link '+code+' para siempre?',text:'Se borra junto con su contador ('+l.clicks+(l.clicks===1?' escaneo':' escaneos')+'). <b>Cualquier QR impreso o publicado con este link dejará de funcionar.</b> Esto no se puede deshacer.',yes:'Borrar para siempre',danger:true,word:code}))return;
     const r=await api('DELETE',null,'code='+encodeURIComponent(code));if(!r.ok){bvToast(r.msg,1);return}bvToast('Link borrado');loadLinks()}});
 function syncLocal(code,url){const h=getH();let ch=false;h.forEach(it=>{if(it.vals&&it.vals.code===code){it.vals.url=url;it.vals.utm=false;it.vals.linkedDest=url;ch=true}});if(ch)setH(h)}
 
@@ -824,7 +865,7 @@ function syncLocal(code,url){const h=getH();let ch=false;h.forEach(it=>{if(it.va
 const HASH={create:'#crear',list:'#mis-codigos',links:'#links'};
 function setView(v){st.view=v;$('vCreate').hidden=v!=='create';$('vList').hidden=v!=='list';$('vLinks').hidden=v!=='links';$('newBtn').hidden=v==='links';$('viewSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));segV.move();if(v==='list'){renderList();fetchLinks().then(paintClicks)}if(v==='links')loadLinks();try{history.replaceState(null,'',HASH[v])}catch(e){}}
 const segV=bvSegment($('viewSeg'),v=>setView(v));
-$('newBtn').onclick=()=>{st.vals=defVals();st.cta=defCta();st.editId=null;st.name='';$('qName').value='';st.img=null;st.imgEl=null;st.center='e';st.msize='m';st.space='square';st.mod='square';st.eyeO='leaf';st.eyeI='leaf';st.frame=false;st.colors=brandColors(st.brand);
+$('newBtn').onclick=()=>{st.vals=defVals();st.cta=defCta();st.editId=null;st.locked=false;st.name='';$('qName').value='';st.img=null;st.imgEl=null;st.center='e';st.msize='m';st.space='square';st.mod='square';st.eyeO='leaf';st.eyeI='leaf';st.frame=false;st.colors=brandColors(st.brand);
   renderFields();$('cta').value=st.cta[st.type];syncDesign();showEditing();setView('create');render();bvToast('Nuevo código')};
 
 /* ---------- arranque ---------- */

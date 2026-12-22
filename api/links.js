@@ -2,7 +2,7 @@
 // GET    /api/links                 → lista con clics
 // GET    /api/links?code=abc        → un link con clics por día (últimos 30)
 // POST   /api/links {url,name,code?}→ crea
-// PATCH  /api/links {code,url?,name?,off?} → cambia destino, nombre o lo pausa
+// PATCH  /api/links {code,url?,name?,off?,locked?} → cambia destino, nombre, lo pausa o lo marca en uso
 // DELETE /api/links?code=abc        → borra
 const crypto = require('crypto');
 const { ready, pipeline, cmd, CODE_RE, randomCode } = require('./_store');
@@ -98,6 +98,11 @@ module.exports = async (req, res) => {
       const raw = await cmd('GET', 'link:' + code);
       if (!raw) return send(res, 404, { error: 'not-found' });
       const link = JSON.parse(raw);
+      // Un link "en uso" no se cambia ni se pausa hasta desbloquearlo.
+      if (link.locked && b.locked !== false && (b.url !== undefined || b.off !== undefined)) {
+        return send(res, 423, { error: 'locked', message: 'Este link está en uso. Desbloquéalo primero.' });
+      }
+      if (b.locked !== undefined) link.locked = Boolean(b.locked);
       if (b.url !== undefined) {
         const url = cleanUrl(b.url);
         if (!url) return send(res, 400, { error: 'url', message: 'La URL de destino no es válida.' });
@@ -111,6 +116,8 @@ module.exports = async (req, res) => {
     }
     if (req.method === 'DELETE') {
       const code = String(q.code || b.code || '').toLowerCase();
+      const raw = await cmd('GET', 'link:' + code);
+      if (raw && JSON.parse(raw).locked) return send(res, 423, { error: 'locked', message: 'Este link está en uso. Desbloquéalo antes de borrarlo.' });
       await pipeline([['DEL', 'link:' + code, 'clicks:' + code, 'days:' + code, 'last:' + code], ['SREM', 'links', code]]);
       return send(res, 200, { ok: true });
     }
