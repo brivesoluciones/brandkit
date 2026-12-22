@@ -67,6 +67,8 @@ img{max-width:100%;display:block}
 .nav .ind{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);transition:left .5s var(--spring),width .5s var(--spring)}
 .nav button{position:relative;z-index:1;flex:none;border:0;background:none;padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:500;color:#424245;white-space:nowrap;transition:color .25s}
 .nav button[aria-selected=true]{color:var(--ink);font-weight:600}
+.nav a{position:relative;z-index:1;flex:none;padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:500;color:#424245;white-space:nowrap;text-decoration:none;transition:color .25s}
+.nav a:hover{color:var(--ink)}
 .acts{justify-self:end;display:flex;gap:8px;align-items:center}
 .ibtn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(0,0,0,.055);font-size:13px;font-weight:500;color:#424245;transition:background .2s,transform .2s var(--spring)}
 .ibtn:hover{background:rgba(0,0,0,.08)}
@@ -449,6 +451,7 @@ const msg=b=>st.msg[b.id]||{h:b.h,s:b.s};
 
 /* nav */
 $('nav').insertAdjacentHTML('beforeend',VIEWS.map(([id,n])=>`<button type="button" role="tab" data-v="${id}" aria-selected="false">${n}</button>`).join(''));
+$('nav').querySelector('[data-v=descargas]').insertAdjacentHTML('beforebegin','<a href="ui.html">UX/UI</a>');
 function moveInd(){const b=$('nav').querySelector('[aria-selected=true]');if(!b)return;$('ind').style.left=b.offsetLeft+'px';$('ind').style.width=b.offsetWidth+'px'}
 function show(id,first){
   if(!VIEWS.some(v=>v[0]===id))id='inicio';
@@ -618,7 +621,7 @@ function kit(){toast('Preparando el kit…');save('Brive Brand Kit 2027.zip',asy
 $('kit').onclick=kit;$('kit2').onclick=kit;
 
 /* command palette */
-const CMDS=[...VIEWS.map(([id,n])=>({t:n,k:'Sección',run:()=>go(id)})),...B.map(b=>({t:b.n,k:'Paleta',run:()=>{st.pal=b.id;renderPal();go('color')}})),...ALL.map(b=>({t:'Logo '+b.n,k:'Logos',run:()=>{go('logos');setTimeout(()=>openSheet(b),300)}})),{t:'Descargar kit completo',k:'Acción',run:kit},{t:'Probar una pieza en Studio',k:'Acción',run:()=>go('studio')}];
+const CMDS=[...VIEWS.map(([id,n])=>({t:n,k:'Sección',run:()=>go(id)})),...B.map(b=>({t:b.n,k:'Paleta',run:()=>{st.pal=b.id;renderPal();go('color')}})),...ALL.map(b=>({t:'Logo '+b.n,k:'Logos',run:()=>{go('logos');setTimeout(()=>openSheet(b),300)}})),{t:'UX/UI: componentes, movimiento y QR',k:'Sección',run:()=>{location.href='ui.html'}},{t:'Códigos QR',k:'UX/UI',run:()=>{location.href='ui.html#qr'}},{t:'Descargar kit completo',k:'Acción',run:kit},{t:'Probar una pieza en Studio',k:'Acción',run:()=>go('studio')}];
 let ci=0,cres=[];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 function renderCmd(){const q=norm($('cq').value.trim());cres=CMDS.filter(c=>norm(c.t+' '+c.k).includes(q)).slice(0,9);ci=Math.min(ci,Math.max(cres.length-1,0));
