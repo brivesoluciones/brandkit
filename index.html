@@ -181,7 +181,7 @@ img{max-width:100%;display:block}
 <section class="view" id="v-marca" data-t="Marca">
   <div class="grid" id="g-marca">
     <div class="card mm"><div class="stagebox" id="mmBox"><img id="mmImg" src="logos/brive.svg" alt="Brivé"></div>
-      <div class="bar"><div><div class="ttl" style="font-size:18px" id="mmT">Logo principal</div><div class="eyebrow" id="mmD">Gris 431 C con la hoja en verde 2290 C. Sobre fondos claros.</div></div><div class="seg" id="mmSeg"><button type="button" aria-pressed="true" data-m="0">Positivo</button><button type="button" aria-pressed="false" data-m="1">Negativo</button><button type="button" aria-pressed="false" data-m="2">Respaldo</button><button type="button" aria-pressed="false" data-m="3">Isotipo</button></div></div>
+      <div class="bar"><div><div class="ttl" style="font-size:18px" id="mmT">Logo principal</div><div class="eyebrow" id="mmD">Gris 431 C con la hoja en verde 2290 C. Sobre fondos claros.</div></div><div class="seg" id="mmSeg"><button type="button" aria-pressed="true" data-m="0">Positivo</button><button type="button" aria-pressed="false" data-m="1">Negativo</button><button type="button" aria-pressed="false" data-m="2">Respaldo</button><button type="button" aria-pressed="false" data-m="3">Isotipo</button><button type="button" aria-pressed="false" data-m="4">é</button></div></div>
     </div>
     <div class="card arch"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:12px"><div class="ttl">Arquitectura de marca</div><span class="eyebrow">Toca una marca para ver su color</span></div><div id="arch" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>
   </div>
@@ -433,7 +433,7 @@ const B=[
  {id:'conmigo',n:'Brivé conmigo',a:'Comunidad',l:'WOW Community',g:'Comunidad',c:'#a6d920',cn:'Verde 375 C',p:'PANTONE 375 C',k:'C49 M0 Y100 K0',logo:'brive-conmigo.svg',w:'brive-conmigo-blanco.svg',pair:'gris',h:'Creemos en el Networking',s:'para transformar como trabajamos'},
  {id:'toptalents',n:'Top Talents',a:'Contenido',l:'Un podcast de Brivé',g:'Comunidad',c:G,cn:'Gris 431 C',p:'PANTONE 431 C',k:'C64 M47 Y40 K28',logo:'top-talents.svg',t:2,h:'Nuevo episodio',s:'conversaciones sobre talento.'}
 ];
-const EXTRA=[{id:'isotipo',n:'Isotipo',a:'Marca madre',l:'La hoja de la é',g:'Marca',c:V,logo:'isotipo.svg'},{id:'respaldo',n:'Una solución Brivé',a:'Marca madre',l:'Firma de respaldo',g:'Marca',c:G,logo:'una-solucion-brive.png',w:'una-solucion-brive-blanco.png',t:1}];
+const EXTRA=[{id:'e',n:'é de Brivé',a:'Marca madre',l:'Monograma',g:'Marca',c:G,logo:'e-brive.svg',w:'e-brive-blanco.svg'},{id:'isotipo',n:'Isotipo',a:'Marca madre',l:'La hoja de la é',g:'Marca',c:V,logo:'isotipo.svg'},{id:'respaldo',n:'Una solución Brivé',a:'Marca madre',l:'Firma de respaldo',g:'Marca',c:G,logo:'una-solucion-brive.png',w:'una-solucion-brive-blanco.png',t:1}];
 const ALL=[B[0],...EXTRA,...B.slice(1)];
 const FULL=[C.gris,C.verde,{n:'Azul 286 C',c:'#0033a1',p:'PANTONE 286 C',k:'C100 M79 Y16 K3',u:'évaluatest ia'},{n:'Azul 279 C',c:'#3a8dde',p:'PANTONE 279 C',k:'C73 M37 Y0 K0',u:'étegrity · éva · ésic'},{n:'Morado 267 C',c:'#60269e',p:'PANTONE 267 C',k:'C80 M91 Y0 K0',u:'éntorno+'},{n:'Magenta 2582 C',c:'#b14fc5',p:'PANTONE 2582 C',k:'C51 M75 Y0 K0',u:'exprésate24h'},{n:'Turquesa 310 C',c:'#4abdc9',p:'PANTONE 310 C',k:'C77 M0 Y26 K0',u:'évou'},{n:'Verde 375 C',c:'#a6d920',p:'PANTONE 375 C',k:'C49 M0 Y100 K0',u:'Brivé conmigo'},C.negro,C.blanco];
 const VIEWS=[['inicio','Inicio'],['marca','Marca'],['color','Color'],['logos','Logos'],['tipografia','Tipografía'],['studio','Studio'],['guias','Guías'],['descargas','Descargas']];
@@ -451,7 +451,7 @@ const msg=b=>st.msg[b.id]||{h:b.h,s:b.s};
 
 /* nav */
 $('nav').insertAdjacentHTML('beforeend',VIEWS.map(([id,n])=>`<button type="button" role="tab" data-v="${id}" aria-selected="false">${n}</button>`).join(''));
-$('nav').querySelector('[data-v=descargas]').insertAdjacentHTML('beforebegin','<a href="ui.html">UX/UI</a>');
+$('nav').querySelector('[data-v=descargas]').insertAdjacentHTML('beforebegin','<a href="ui.html">UX/UI</a><a href="qr.html">QR Generator</a>');
 function moveInd(){const b=$('nav').querySelector('[aria-selected=true]');if(!b)return;$('ind').style.left=b.offsetLeft+'px';$('ind').style.width=b.offsetWidth+'px'}
 function show(id,first){
   if(!VIEWS.some(v=>v[0]===id))id='inicio';
@@ -490,9 +490,9 @@ $('marq').innerHTML=mq+mq;
 $('fan').innerHTML=['#0033a1','#60269e',G,'#4abdc9',V].map((c,i)=>`<i style="background:${c};transform:translateX(-50%) rotate(${(i-2)*5}deg);--rh:${(i-2)*16}deg"></i>`).join('');
 
 /* marca */
-const MM=[{src:'brive.svg',bg:'#ffffff',t:'Logo principal',d:'Gris 431 C con la hoja en verde 2290 C. Sobre fondos claros.'},{src:'brive-blanco.svg',bg:G,t:'Logo en negativo',d:'Letras en blanco y hoja en verde. Sólo sobre gris 431 C.'},{src:'una-solucion-brive.png',bg:'#ffffff',t:'Una solución Brivé',d:'Firma de respaldo para materiales de cada solución.'},{src:'isotipo.svg',bg:'#f5f5f7',t:'Isotipo',d:'La hoja de la é. Acento gráfico, siempre en verde 2290 C.'}];
+const MM=[{src:'brive.svg',bg:'#ffffff',t:'Logo principal',d:'Gris 431 C con la hoja en verde 2290 C. Sobre fondos claros.'},{src:'brive-blanco.svg',bg:G,t:'Logo en negativo',d:'Letras en blanco y hoja en verde. Sólo sobre gris 431 C.'},{src:'una-solucion-brive.png',bg:'#ffffff',t:'Una solución Brivé',d:'Firma de respaldo para materiales de cada solución.'},{src:'isotipo.svg',bg:'#f5f5f7',t:'Isotipo',d:'La hoja de la é. Acento gráfico, siempre en verde 2290 C.'},{src:'e-brive.svg',bg:'#f5f5f7',t:'é de Brivé',d:'Monograma para avatares, íconos y el centro de los códigos QR. En blanco sobre gris 431 C o foto oscura.'}];
 function renderMM(){const m=MM[st.mm],img=$('mmImg');img.style.opacity=0;img.style.filter='blur(8px)';$('mmBox').style.background=m.bg;
-  setTimeout(()=>{img.src=L(m.src);img.style.width=st.mm===3?'30%':st.mm===2?'40%':'46%';img.onload=()=>{img.style.opacity=1;img.style.filter='none'}},180);$('mmT').textContent=m.t;$('mmD').textContent=m.d;
+  setTimeout(()=>{img.src=L(m.src);img.style.width=st.mm===4?'19%':st.mm===3?'30%':st.mm===2?'40%':'46%';img.onload=()=>{img.style.opacity=1;img.style.filter='none'}},180);$('mmT').textContent=m.t;$('mmD').textContent=m.d;
   $('mmSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===st.mm))}
 $('mmSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.mm=+b.dataset.m;renderMM()}});
 const AREAS=[['Atracción y Selección','Asesoría en Talento',b=>b.l==='Atracción y Selección'],['Clima y bienestar','Asesoría en Talento',b=>b.l==='Clima y bienestar'],['Liderazgo y Desarrollo','Desarrollo de talento',b=>b.a==='Liderazgo y Desarrollo'],['Comunidad','WOW Community',b=>b.a==='Comunidad'],['Contenido','Podcast',b=>b.a==='Contenido']];
@@ -525,7 +525,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-cp]');if(c
 
 /* logos */
 function renderLogos(){
-  $('lgrid').innerHTML=ALL.map((b,i)=>`<button type="button" class="card hov lc ${b.t?'t':''} ${b.id==='brive'||b.id==='conmigo'?'wide':''}" data-lg="${i}" style="--i:${i}"><div class="pv"><span class="tag nowhite" hidden>Sin versión en blanco</span><img alt="${esc(b.n)}"></div><div class="ft"><span>${esc(b.n)}</span><span>${b.logo.endsWith('.svg')?'SVG':'PNG'}</span></div></button>`).join('');updLogos()}
+  $('lgrid').innerHTML=ALL.map((b,i)=>`<button type="button" class="card hov lc ${b.t?'t':''} ${b.id==='conmigo'?'wide':''}" data-lg="${i}" style="--i:${i}"><div class="pv"><span class="tag nowhite" hidden>Sin versión en blanco</span><img alt="${esc(b.n)}"></div><div class="ft"><span>${esc(b.n)}</span><span>${b.logo.endsWith('.svg')?'SVG':'PNG'}</span></div></button>`).join('');updLogos()}
 function updLogos(){[...$('lgrid').children].forEach(el=>{const b=ALL[+el.dataset.lg],bg=st.lbg==='brand'?b.c:st.lbg,d=dark(bg)&&bg!=='#ffffff',src=L(d&&b.w?b.w:b.logo),img=el.querySelector('img');
   el.querySelector('.pv').style.background=d&&!b.w&&b.id!=='isotipo'?'#ffffff':bg;el.querySelector('.nowhite').hidden=!(d&&!b.w&&b.id!=='isotipo');if(img.getAttribute('src')!==src)img.src=src;el.classList.toggle('out',st.lf!=='all'&&b.g!==st.lf)})}
 function flip(fn){[...$('lgrid').children].forEach(e=>e.style.animation='none');const els=[...$('lgrid').children],r0=new Map(els.map(e=>[e.dataset.lg,e.getBoundingClientRect()]));fn();[...$('lgrid').children].forEach(e=>{if(e.classList.contains('out'))return;const a=r0.get(e.dataset.lg),b=e.getBoundingClientRect();if(!a||!a.width){e.animate([{opacity:0,filter:'blur(8px)',transform:'scale(.96)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:450,easing:'cubic-bezier(.22,.8,.2,1)'});return}e.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},{transform:'none'}],{duration:550,easing:'cubic-bezier(.22,.8,.2,1)'})})}
@@ -594,7 +594,7 @@ function runCopy(){const v=$('copy').value;$('copyRev').innerHTML=checks(v);
 $('copy').addEventListener('input',runCopy);
 
 /* descargas */
-const FILES=[...ALL.flatMap(b=>{const r=[{n:b.n,sub:'Color',f:b.logo,th:b.logo}];if(b.w)r.push({n:b.n,sub:'Blanco',f:b.w,th:b.w,dk:1});return r}),{n:'Figtree',sub:'Tipografía',font:1}];
+const FILES=[...ALL.flatMap(b=>{const r=[{n:b.n,sub:'Color',f:b.logo,th:b.logo}];if(b.w)r.push({n:b.n,sub:'Blanco',f:b.w,th:b.w,dk:1});if(b.id==='e')r.push({n:b.n,sub:'Negro',f:'e-brive-negro.svg',th:'e-brive-negro.svg'});return r}),{n:'Figtree',sub:'Tipografía',font:1}];
 function renderFiles(){const q=$('fq').value.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
   $('fgrid').innerHTML=FILES.filter(f=>(f.n+' '+f.sub).toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').includes(q)).map(f=>f.font?`<div class="fi"><span class="th"><b style="font-size:18px">Aa</b></span><span class="n">${f.n}<span>${f.sub}</span></span><span class="bs"><button class="mini" type="button" data-dl="fonts/Figtree-Variable.ttf">TTF</button></span></div>`:
   `<div class="fi"><span class="th" style="${f.dk?'background:#5b6670':''}"><img src="${L(f.th)}" alt=""></span><span class="n">${esc(f.n)}<span>${f.sub}</span></span><span class="bs">${f.f.endsWith('.svg')?`<button class="mini" type="button" data-dl="${L(f.f)}">SVG</button><button class="mini" type="button" data-png="${L(f.f)}">PNG</button>`:`<button class="mini" type="button" data-dl="${L(f.f)}">PNG</button>`}</span></div>`).join('')||'<div class="eyebrow">No hay archivos con ese nombre.</div>'}
@@ -614,14 +614,14 @@ async function svgToPng(p,W=2400){const txt=await (await fetch(p)).text();const 
 const base=p=>p.split('/').pop();
 document.addEventListener('click',e=>{const d=e.target.closest('[data-dl]');if(d){save('Brive - '+base(d.dataset.dl),()=>getBlob(d.dataset.dl));return}const g=e.target.closest('[data-png]');if(g)save('Brive - '+base(g.dataset.png).replace('.svg','.png'),()=>svgToPng(g.dataset.png))});
 const loadZip=()=>window.JSZip?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
-function kit(){toast('Preparando el kit…');save('Brive Brand Kit 2027.zip',async()=>{await loadZip();const z=new JSZip(),fs=new Set();ALL.forEach(b=>{fs.add(b.logo);if(b.w)fs.add(b.w)});
+function kit(){toast('Preparando el kit…');save('Brive Brand Kit 2027.zip',async()=>{await loadZip();const z=new JSZip(),fs=new Set();ALL.forEach(b=>{fs.add(b.logo);if(b.w)fs.add(b.w)});fs.add('e-brive-negro.svg');
   for(const f of fs){z.file((f.endsWith('.png')?'PNG/':'SVG/')+f,await getBlob(L(f)));if(f.endsWith('.svg'))z.file('PNG/'+f.replace('.svg','.png'),await svgToPng(L(f)))}
   z.file('Tipografia/Figtree-Variable.ttf',await getBlob('fonts/Figtree-Variable.ttf'));z.file('Tipografia/OFL.txt',await getBlob('fonts/OFL.txt'));
   z.file('Colores.txt',FULL.map(c=>`${c.n} — ${c.u}\n${c.p} · ${c.k} · RGB ${rgb(c.c)} · ${c.c.toUpperCase()}\n`).join('\n'));return z.generateAsync({type:'blob'})})}
 $('kit').onclick=kit;$('kit2').onclick=kit;
 
 /* command palette */
-const CMDS=[...VIEWS.map(([id,n])=>({t:n,k:'Sección',run:()=>go(id)})),...B.map(b=>({t:b.n,k:'Paleta',run:()=>{st.pal=b.id;renderPal();go('color')}})),...ALL.map(b=>({t:'Logo '+b.n,k:'Logos',run:()=>{go('logos');setTimeout(()=>openSheet(b),300)}})),{t:'UX/UI: componentes, movimiento y QR',k:'Sección',run:()=>{location.href='ui.html'}},{t:'Códigos QR',k:'UX/UI',run:()=>{location.href='ui.html#qr'}},{t:'Descargar kit completo',k:'Acción',run:kit},{t:'Probar una pieza en Studio',k:'Acción',run:()=>go('studio')}];
+const CMDS=[...VIEWS.map(([id,n])=>({t:n,k:'Sección',run:()=>go(id)})),...B.map(b=>({t:b.n,k:'Paleta',run:()=>{st.pal=b.id;renderPal();go('color')}})),...ALL.map(b=>({t:'Logo '+b.n,k:'Logos',run:()=>{go('logos');setTimeout(()=>openSheet(b),300)}})),{t:'UX/UI: componentes, movimiento y QR',k:'Sección',run:()=>{location.href='ui.html'}},{t:'QR Generator: crear códigos QR',k:'Herramienta',run:()=>{location.href='qr.html'}},{t:'Mis códigos QR',k:'Herramienta',run:()=>{location.href='qr.html#mis-codigos'}},{t:'Acortar un link',k:'Herramienta',run:()=>{location.href='qr.html#links'}},{t:'Guía de códigos QR',k:'UX/UI',run:()=>{location.href='ui.html#qr'}},{t:'Descargar kit completo',k:'Acción',run:kit},{t:'Probar una pieza en Studio',k:'Acción',run:()=>go('studio')}];
 let ci=0,cres=[];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 function renderCmd(){const q=norm($('cq').value.trim());cres=CMDS.filter(c=>norm(c.t+' '+c.k).includes(q)).slice(0,9);ci=Math.min(ci,Math.max(cres.length-1,0));
