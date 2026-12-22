@@ -669,6 +669,7 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-replay]');
   if(act==='toast')bvToast('URL copiada');if(act==='sheet'){bvOverlay.open($('sheet'))}if(act==='cmd')openCmd();if(act==='swap')replay('swap')});
 document.querySelectorAll('[data-bv-seg]').forEach(s=>{if(s.id)return;bvSegment(s,s.hasAttribute('data-flip')?(v=>bvFlip(fg,()=>{fg.querySelectorAll('i').forEach(i=>i.classList.toggle('out',v!=='all'&&i.dataset.g!==v))})):null)});
 bvSpotlight();
+{const nv=document.querySelector('header .nav'),on=nv&&nv.querySelector('a.on');if(on&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft+=on.getBoundingClientRect().left-nv.getBoundingClientRect().left-(nv.clientWidth-on.offsetWidth)/2}
 
 /* ---------- componentes ---------- */
 const CMP=[

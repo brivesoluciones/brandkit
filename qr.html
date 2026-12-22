@@ -561,9 +561,14 @@ function build(text,o){
   let mk=null,cut=null,cutN=0;
   if(withMark){const im=o.imgEl,ar=o.center==='e'?EMV[2]/EMV[3]:o.center==='leaf'?LEAF_VB[2]/LEAF_VB[3]:(im&&im.naturalWidth?im.naturalWidth/im.naturalHeight:1);
     const k=({s:.2,m:.25,l:.3}[o.msize]||.25)*n,lim=n*.42;let w=k*Math.sqrt(ar),h=k/Math.sqrt(ar);if(w>lim){h*=lim/w;w=lim}if(h>lim){w*=lim/h;h=lim}
-    if(o.space==='square'){let L=Math.ceil(Math.max(w,h)+1.6);if(L%2!==n%2)L++;const cap=Math.floor(n*.31);while(L>cap)L-=2;const room=L-1.6,f=Math.min(1,room/Math.max(w,h));w*=f;h*=f;
+    if(o.space==='square'){/* cuadrado limpio: 20 %, 25 % o 30 % del ancho, siempre distinto entre tamaños */
+      const par=v=>{v=Math.round(v);return v%2!==n%2?v+1:v};let Ls=Math.max(par(n*.19),5);if(Ls%2!==n%2)Ls++;const Lm=Math.max(par(n*.245),Ls+2),Ll=Math.max(par(n*.3),Lm+2);
+      const L={s:Ls,m:Lm,l:Ll}[o.msize]||Lm,room=L-1.4,f=room/Math.max(w,h);w*=f;h*=f;
       const l0=(n-L)/2;cut=new Uint8Array(n*n);for(let r=l0;r<l0+L;r++)for(let c=l0;c<l0+L;c++)cut[r*n+c]=1;mk={x:(n-w)/2,y:(n-h)/2,w,h}}
     else{mk={x:(n-w)/2,y:(n-h)/2,w,h};cut=knock(n,mk,o)}for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(cut[r*n+c]&&!fin(r,c))cutN++}
+  /* nunca se recortan los patrones de función: separadores, información de formato y líneas de sincronía */
+  const func=(r,c)=>(r<9&&c<9)||(r<9&&c>=n-8)||(r>=n-8&&c<9)||r===6||c===6;
+  if(cut)for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(cut[r*n+c]&&func(r,c))cut[r*n+c]=0;
   const on=(r,c)=>r>=0&&c>=0&&r<n&&c<n&&qr.isDark(r,c)&&!fin(r,c)&&!(cut&&cut[r*n+c]);
   let d='';
   if(o.mod==='square'){for(let r=0;r<n;r++){let c=0;while(c<n){if(on(r,c)){let k=c;while(k<n&&on(r,k))k++;d+=`M${f2(ox+(q+c)*u)} ${f2(oy+(q+r)*u)}h${f2((k-c)*u+.4)}v${f2(u+.4)}h${f2(-(k-c)*u-.4)}Z`;c=k}else c++}}}
@@ -823,6 +828,7 @@ $('newBtn').onclick=()=>{st.vals=defVals();st.cta=defCta();st.editId=null;st.nam
   renderFields();$('cta').value=st.cta[st.type];syncDesign();showEditing();setView('create');render();bvToast('Nuevo código')};
 
 /* ---------- arranque ---------- */
+{const nv=document.querySelector('.top .nav'),on=nv&&nv.querySelector('a.on');if(on&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft+=on.getBoundingClientRect().left-nv.getBoundingClientRect().left-(nv.clientWidth-on.offsetWidth)/2}
 bvSpotlight();renderFields();$('cta').value=st.cta[st.type];syncDesign();setH(getH());showEditing();
 setView(location.hash==='#mis-codigos'?'list':location.hash==='#links'?'links':'create');render();
 if(document.fonts)document.fonts.ready.then(render);

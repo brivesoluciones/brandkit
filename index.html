@@ -357,9 +357,10 @@ img{max-width:100%;display:block}
 .kitc{grid-column:1/5;background:var(--ink);color:#fff;justify-content:space-between;overflow:hidden}
 .kitc .big-leaf{position:absolute;right:-34%;bottom:4%;width:105%;aspect-ratio:350/184;background:var(--verde);opacity:.9;-webkit-mask:url(logos/isotipo.svg) center/contain no-repeat;mask:url(logos/isotipo.svg) center/contain no-repeat;animation:float 10s ease-in-out infinite}
 .kitc h2{font-size:clamp(30px,3.2vw,48px);font-weight:700;letter-spacing:-.045em;line-height:.98;position:relative}
-.kitc ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:14px;color:rgba(255,255,255,.8);position:relative}
+.kitc ul{list-style:none;margin:14px 0 22px;padding:0;display:grid;gap:6px;font-size:14px;color:rgba(255,255,255,.8);position:relative}
 .kitc li::before{content:"✓";color:var(--verde);font-weight:800;margin-right:8px}
 .kitc .btn{background:#fff;color:var(--ink);position:relative}
+@media (max-width:900px){.kitc{min-height:400px}.kitc .big-leaf{width:56%;right:-14%;bottom:18%;opacity:.9}}
 .files{grid-column:5/13;gap:10px}
 .fgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-auto-rows:minmax(42px,1fr);gap:6px;overflow:auto;align-content:start}
 .fi{display:flex;align-items:center;gap:10px;border-radius:12px;padding:6px 8px;background:var(--bg)}
@@ -526,15 +527,22 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-cp]');if(c
 /* logos */
 function renderLogos(){
   $('lgrid').innerHTML=ALL.map((b,i)=>`<button type="button" class="card hov lc ${b.t?'t':''} ${b.id==='conmigo'?'wide':''}" data-lg="${i}" style="--i:${i}"><div class="pv"><span class="tag nowhite" hidden>Sin versión en blanco</span><img alt="${esc(b.n)}"></div><div class="ft"><span>${esc(b.n)}</span><span>${b.logo.endsWith('.svg')?'SVG':'PNG'}</span></div></button>`).join('');updLogos()}
-function updLogos(){[...$('lgrid').children].forEach(el=>{const b=ALL[+el.dataset.lg],bg=st.lbg==='brand'?b.c:st.lbg,d=dark(bg)&&bg!=='#ffffff',src=L(d&&b.w?b.w:b.logo),img=el.querySelector('img');
-  el.querySelector('.pv').style.background=d&&!b.w&&b.id!=='isotipo'?'#ffffff':bg;el.querySelector('.nowhite').hidden=!(d&&!b.w&&b.id!=='isotipo');if(img.getAttribute('src')!==src)img.src=src;el.classList.toggle('out',st.lf!=='all'&&b.g!==st.lf)})}
+/* qué fondo y qué versión del logo mostrar: sobre el color de marca o un fondo oscuro va la versión en blanco;
+   si la marca no tiene versión en blanco se muestra sobre blanco con aviso; el isotipo verde va sobre gris 431 C */
+function lgView(b){const brand=st.lbg==='brand';let bg=brand?b.c:st.lbg;
+  if(b.id==='isotipo'){if(brand||ratio(V,bg)<1.6)bg=G;return {bg,src:b.logo,nw:false}}
+  const needW=brand||(dark(bg)&&bg!=='#ffffff');if(!needW)return {bg,src:b.logo,nw:false};
+  if(!b.w)return {bg:'#ffffff',src:b.logo,nw:true};
+  if(ratio('#ffffff',bg)<2)bg=G;return {bg,src:b.w,nw:false}}
+function updLogos(){[...$('lgrid').children].forEach(el=>{const b=ALL[+el.dataset.lg],v=lgView(b),src=L(v.src),img=el.querySelector('img');
+  el.querySelector('.pv').style.background=v.bg;el.querySelector('.nowhite').hidden=!v.nw;if(img.getAttribute('src')!==src)img.src=src;el.classList.toggle('out',st.lf!=='all'&&b.g!==st.lf)})}
 function flip(fn){[...$('lgrid').children].forEach(e=>e.style.animation='none');const els=[...$('lgrid').children],r0=new Map(els.map(e=>[e.dataset.lg,e.getBoundingClientRect()]));fn();[...$('lgrid').children].forEach(e=>{if(e.classList.contains('out'))return;const a=r0.get(e.dataset.lg),b=e.getBoundingClientRect();if(!a||!a.width){e.animate([{opacity:0,filter:'blur(8px)',transform:'scale(.96)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:450,easing:'cubic-bezier(.22,.8,.2,1)'});return}e.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},{transform:'none'}],{duration:550,easing:'cubic-bezier(.22,.8,.2,1)'})})}
 $('lfil').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.lf=b.dataset.f;$('lfil').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));flip(updLogos)});
 $('lbg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.lbg=b.dataset.b;$('lbg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));updLogos()});
 $('lgrid').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b)openSheet(ALL[+b.dataset.lg])});
 let lastFocus=null;
-function openSheet(b){lastFocus=document.activeElement;let bg=st.lbg==='brand'?b.c:st.lbg,d=dark(bg)&&bg!=='#ffffff';if(d&&!b.w&&b.id!=='isotipo'){bg='#ffffff';d=false}
-  $('shPv').style.background=bg;$('shPv').innerHTML=`<img src="${L(d&&b.w?b.w:b.logo)}" alt="${esc(b.n)}">`;
+function openSheet(b){lastFocus=document.activeElement;const v=lgView(b);
+  $('shPv').style.background=v.bg;$('shPv').innerHTML=`<img src="${L(v.src)}" alt="${esc(b.n)}">`;
   const svg=b.logo.endsWith('.svg');
   $('shBd').innerHTML=`<div><div class="eyebrow">${esc(b.a+(b.l?' · '+b.l:''))}</div><div class="ttl" style="font-size:26px;margin-top:4px">${esc(b.n)}</div></div>
   <div><div class="row2"><span>Color${b.w?'':' · original'}</span><span style="display:flex;gap:6px">${svg?`<button class="mini" type="button" data-dl="${L(b.logo)}">SVG</button><button class="mini" type="button" data-png="${L(b.logo)}">PNG</button>`:`<button class="mini" type="button" data-dl="${L(b.logo)}">PNG</button>`}</span></div>${b.w?`<div class="row2"><span>Blanco</span><span style="display:flex;gap:6px"><button class="mini" type="button" data-dl="${L(b.w)}">${b.w.endsWith('.svg')?'SVG':'PNG'}</button>${b.w.endsWith('.svg')?`<button class="mini" type="button" data-png="${L(b.w)}">PNG</button>`:''}</span></div>`:''}
