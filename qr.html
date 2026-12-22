@@ -261,7 +261,7 @@ textarea.bv-input{height:auto;min-height:72px;padding:10px 12px;resize:vertical;
 .acts .bv-seg{width:auto}.acts .bv-seg button{flex:none;padding:6px 10px;font-size:12.5px}
 #vList{display:flex;flex-direction:column;gap:var(--bv-gap)}
 .lbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.lbar .bv-input{width:260px;height:36px}
+.lbar .bv-input{width:220px;height:36px;flex:none}
 .lbar .sp{flex:1}
 .grid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-auto-rows:max-content;gap:var(--bv-gap);align-content:start;padding:2px;scrollbar-width:thin}
 .qc{display:flex;flex-direction:column;gap:10px;padding:14px}
@@ -280,7 +280,7 @@ textarea.bv-input{height:auto;min-height:72px;padding:10px 12px;resize:vertical;
 .qc.locked [data-act=del]{opacity:.35}
 #save.is-locked{background:var(--bv-bg);color:var(--bv-mute);box-shadow:none}
 #editing{max-width:520px;text-align:right;line-height:1.35}
-.lrow .lk{display:inline-flex;align-items:center;gap:5px}
+.lrow .lk{display:inline-flex;align-items:center;gap:5px}.lrow .lk svg{width:13px;height:13px;flex:none}
 .qh{display:flex;align-items:center;gap:6px}.qh h3{flex:1}
 .star{border:0;background:none;padding:2px 4px;font-size:19px;line-height:1;color:var(--bv-faint);cursor:pointer;border-radius:8px;transition:transform .2s var(--bv-spring),color .2s}
 .star:hover{color:var(--bv-ink);transform:scale(1.15)}.star[aria-pressed=true]{color:#e8a400}
@@ -303,6 +303,9 @@ textarea.bv-input{height:auto;min-height:72px;padding:10px 12px;resize:vertical;
 #lKey .bv-field{max-width:420px}
 .lbar #lq{width:260px;height:36px}
 .llist{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px;scrollbar-width:thin}
+.llist>*{flex:none}
+@media (min-width:901px){#vList .lbar{flex-wrap:nowrap}#vList .lbar .sp{flex:1 1 0;min-width:0}#vList .lbar .bv-btn{flex:none}}
+#fType{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0;flex:0 1 auto}#fType::-webkit-scrollbar{display:none}#fType .chip{flex:none}
 .lrow{display:grid;grid-template-columns:minmax(0,1fr) 96px auto;gap:16px;align-items:center;padding:14px 16px}
 .lrow h3{font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lrow .sl{font:13px/1.3 var(--bv-mono);color:var(--bv-ink);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px}
@@ -834,7 +837,7 @@ function renderLinks(){const q=slug($('lq').value),L=LST.filter(l=>!q||slug(l.na
   if(lMsg){$('lList').innerHTML=`<div class="empty"><div class="leafi"></div><b>Links cortos</b><span>${esc(lMsg)}</span></div>`;return}
   if(!LST.length){$('lList').innerHTML='<div class="empty"><div class="leafi"></div><b>Aún no hay links cortos</b><span>Pega un enlace largo arriba y dale “Acortar”, o activa “Link corto” al crear un QR de tipo Enlace.</span></div>';return}
   if(!L.length){$('lList').innerHTML='<div class="empty"><b>Sin resultados</b></div>';return}
-  $('lList').innerHTML=L.map((l,i)=>`<article class="bv-card lrow bv-rise${l.off?' off':''}" style="--i:${Math.min(i,12)}" data-code="${esc(l.code)}"><div><h3 title="${esc(l.name||l.code)}">${esc(l.name||l.code)}${l.off?' · pausado':''}</h3><div class="sl">${esc(SHORT.replace(/^https?:\/\//,'')+l.code)}</div><div class="ds" title="${esc(l.url)}">→ ${esc(l.url)}</div></div><div class="num"><b>${l.clicks}</b><span>${l.last?'último '+esc(fmtDate(l.last)):'sin visitas'}</span></div><div class="row"><button class="bv-btn bv-btn--sm" type="button" data-copy="${esc(SHORT+l.code)}">Copiar</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="qr">Hacer QR</button>${l.locked?`<span class="bv-tag inuse lk">${ICL}En uso</span><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="unlock">Desbloquear</button>`:`<button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="dest">Cambiar destino</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="off">${l.off?'Activar':'Pausar'}</button><button class="bv-btn bv-btn--sm bv-btn--ghost lk" type="button" data-l="lock" title="Protege el link contra cambios y borrado">${ICU}En uso</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="del" aria-label="Borrar link">✕</button>`}</div></article>`).join('')}
+  $('lList').innerHTML=L.map((l,i)=>`<article class="bv-card lrow bv-rise${l.off?' off':''}" style="--i:${Math.min(i,12)}" data-code="${esc(l.code)}"><div><h3 title="${esc(l.name||l.code)}">${esc(l.name||l.code)}${l.off?' · pausado':''}</h3><div class="sl">${esc(SHORT.replace(/^https?:\/\//,'')+l.code)}</div><div class="ds" title="${esc(l.url)}">→ ${esc(l.url)}</div></div><div class="num"><b>${l.clicks}</b><span>${l.last?'último '+esc(fmtDate(l.last)):'sin visitas'}</span></div><div class="row"><button class="bv-btn bv-btn--sm" type="button" data-copy="${esc(SHORT+l.code)}">Copiar</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="qr">Hacer QR</button>${l.locked?`<span class="bv-tag inuse lk">${ICL}En uso</span><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="unlock">Desbloquear</button>`:`<button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="dest">Cambiar destino</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="off">${l.off?'Activar':'Pausar'}</button><button class="bv-btn bv-btn--sm bv-btn--ghost lk" type="button" data-l="lock" title="Protege el link contra cambios y borrado">${ICU}Marcar en uso</button><button class="bv-btn bv-btn--sm bv-btn--ghost" type="button" data-l="del" aria-label="Borrar link">✕</button>`}</div></article>`).join('')}
 $('lq').addEventListener('input',renderLinks);
 $('lRefresh').onclick=loadLinks;
 $('lKeyBtn').onclick=()=>{setKey('');$('lKey').innerHTML=keyField();const i=$('lKey').querySelector('input');if(i)i.focus()};
